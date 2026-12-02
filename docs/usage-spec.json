@@ -7,7 +7,9 @@
   "appId": "com.leeo.BartenderPractice",
   "appName": "조주기능사실기",
   "eventLabels": {
-    "cocktail_scored": "칵테일 한 잔 채점받음"
+    "cocktail_scored": "칵테일 한 잔 채점받음",
+    "onboarding_completed": "첫 실행 안내를 끝까지 봄",
+    "onboarding_skipped": "첫 실행 안내를 건너뜀"
   },
   "release": {
     "coreAction": {
