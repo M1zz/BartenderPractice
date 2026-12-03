@@ -8,6 +8,13 @@ struct BartenderPracticeApp: App {
 
     init() {
         LeeoKit.bootstrap(BartenderSpec.self)
+        #if DEBUG
+        // `-ForceOnboarding`: 쓰던 사람이어도 안내를 띄운다. 출시 빌드에는 없다.
+        if ProcessInfo.processInfo.arguments.contains("-ForceOnboarding") {
+            UserDefaults.standard.set(false, forKey: "hasSeenOnboarding")
+            return
+        }
+        #endif
         // 기록이 있는 기존 사용자는 이미 본 것으로 친다.
         if UserDefaults.standard.data(forKey: "practice.history.v1") != nil {
             UserDefaults.standard.set(true, forKey: "hasSeenOnboarding")
