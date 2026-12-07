@@ -155,13 +155,15 @@ struct ScoreSheetRow: View {
     let points: Int
     let max: Int
     var lines: [Line] = []
+    @Environment(\.dynamicTypeSize) private var typeSize
+    @ScaledMetric(relativeTo: .body) private var markWidth: CGFloat = 20
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
             Rectangle().fill(BarPalette.line).frame(height: 1)
             HStack(alignment: .firstTextBaseline, spacing: 10) {
                 BarMark(isCorrect: points == max)
-                    .frame(width: 20, alignment: .leading)
+                    .frame(width: markWidth, alignment: .leading)
                 VStack(alignment: .leading, spacing: 2) {
                     Text(title).font(.headline)
                     ForEach(lines, id: \.self) { line in
@@ -169,15 +171,21 @@ struct ScoreSheetRow: View {
                             .font(.body)
                             .foregroundStyle(line.isAnswer ? BarPalette.ink : BarPalette.sub)
                     }
+                    // 큰 글씨에서는 점수를 내용 아래에 둔다.
+                    if typeSize.isAccessibilitySize { score }
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
-                (Text("\(points)").fontWeight(.bold) + Text(" / \(max)").foregroundColor(BarPalette.sub))
-                    .font(.barMono)
-                    .fixedSize()
+                if !typeSize.isAccessibilitySize { score }
             }
             .padding(.vertical, 12)
         }
         .accessibilityElement(children: .combine)
+    }
+
+    private var score: some View {
+        (Text("\(points)").fontWeight(.bold) + Text(" / \(max)").foregroundColor(BarPalette.sub))
+            .font(.barMono)
+            .fixedSize()
     }
 }
 
@@ -233,6 +241,7 @@ struct OrderExamSummary: View {
     let elapsed: Int
     var onRestart: () -> Void
     var onHome: () -> Void
+    @ScaledMetric(relativeTo: .body) private var markWidth: CGFloat = 20
 
     var body: some View {
         ScrollView {
@@ -301,7 +310,7 @@ struct OrderExamSummary: View {
             Rectangle().fill(BarPalette.line).frame(height: 1)
             HStack(alignment: .firstTextBaseline, spacing: 10) {
                 BarMark(isCorrect: points >= ScoreBreakdown.passLine)
-                    .frame(width: 20, alignment: .leading)
+                    .frame(width: markWidth, alignment: .leading)
                 VStack(alignment: .leading, spacing: 2) {
                     Text(cocktail.name).font(.headline)
                     Text(detail).font(.body).foregroundStyle(BarPalette.sub)

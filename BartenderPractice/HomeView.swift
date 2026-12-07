@@ -16,7 +16,8 @@ struct HomeView: View {
                     currentHome
                 }
             }
-            .navigationTitle("조주기능사 실기 연습")
+            // 첫 화면에는 앱 이름을 띄우지 않는다(모든 앱 공통). 제목 자리는 비워 둔다.
+            .navigationTitle("")
             // 새 홈은 제 머리줄(이름 · 설정)을 직접 그린다.
             .toolbar(newDesign ? .hidden : .automatic, for: .navigationBar)
             .toolbar {

@@ -59,22 +59,31 @@ enum CupStatus {
 
 /// 기록에서 읽은 40잔 한 판. 기록 저장 형식은 그대로 두고 읽기만 한다.
 struct CupBoard {
-    /// 잔마다 가장 최근 점수.
-    let latest: [String: Int]
+    /// 합격선을 따질 때 보는 최근 기록의 수.
+    static let window = 2
+
+    /// 잔마다 가장 최근 점수들(최근 것이 앞, 많아야 `window` 개).
+    let recent: [String: [Int]]
 
     init(records: [PracticeRecord]) {
-        var latest: [String: Int] = [:]
+        var recent: [String: [Int]] = [:]
         // records 는 최근 것이 앞에 있다.
-        for record in records where latest[record.cocktailID] == nil {
-            latest[record.cocktailID] = record.score.total
+        for record in records where recent[record.cocktailID, default: []].count < Self.window {
+            recent[record.cocktailID, default: []].append(record.score.total)
         }
-        self.latest = latest
+        self.recent = recent
     }
 
-    /// 합격선의 기준은 이 함수 한 곳에 있다: 그 잔의 가장 최근 점수가 60점 이상.
+    /// 합격선의 기준은 이 함수 한 곳에 있다: 그 잔의 가장 최근 두 번 점수가 모두 60점 이상.
+    /// 한 번만 만들어 봤거나 최근 두 번 가운데 하나라도 60점 미만이면 다시 볼 잔이다.
+    static func status(recentScores scores: [Int]) -> CupStatus {
+        guard !scores.isEmpty else { return .notYet }
+        let passedAll = scores.count >= window && scores.prefix(window).allSatisfy { $0 >= ScoreBreakdown.passLine }
+        return passedAll ? .ready : .retry
+    }
+
     func status(of cocktail: Cocktail) -> CupStatus {
-        guard let score = latest[cocktail.id] else { return .notYet }
-        return score >= ScoreBreakdown.passLine ? .ready : .retry
+        Self.status(recentScores: recent[cocktail.id] ?? [])
     }
 
     func count(_ status: CupStatus) -> Int {
@@ -129,8 +138,8 @@ struct BarButtonStyle: ButtonStyle {
 }
 
 extension Font {
-    /// 전표의 항목 이름과 숫자에 쓰는 고정폭 글자.
-    static let barMono = Font.system(.body, design: .monospaced)
+    /// 전표의 항목 이름과 숫자에 쓰는 글자. 숫자만 폭을 맞춘다(한글을 고정폭으로 쓰면 띄어쓰기가 벌어진다).
+    static let barMono = Font.body.monospacedDigit()
 }
 
 /// 넓은 화면(iPad)에서 내용이 지나치게 퍼지지 않게 가운데로 모은다.

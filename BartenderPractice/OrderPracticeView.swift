@@ -271,24 +271,28 @@ private struct TicketSlot: View {
     let title: String
     let value: String?
     let isCurrent: Bool
+    @Environment(\.dynamicTypeSize) private var typeSize
+    @ScaledMetric(relativeTo: .body) private var titleWidth: CGFloat = 64
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
             Line().stroke(BarPalette.line, style: StrokeStyle(lineWidth: 1, dash: [4, 3])).frame(height: 1)
-            ViewThatFits(in: .horizontal) {
-                HStack(alignment: .firstTextBaseline, spacing: 10) {
-                    Text(title).font(.barMono).foregroundStyle(BarPalette.sub)
-                        .frame(width: 64, alignment: .leading)
-                    valueText.frame(maxWidth: .infinity, alignment: .leading)
-                    badge
-                }
-                VStack(alignment: .leading, spacing: 2) {
-                    HStack {
+            Group {
+                if typeSize.isAccessibilitySize {
+                    // 큰 글씨에서는 이름과 고른 것을 위아래로 둔다.
+                    VStack(alignment: .leading, spacing: 2) {
                         Text(title).font(.barMono).foregroundStyle(BarPalette.sub)
-                        Spacer()
+                        if value != nil { valueText }
                         badge
                     }
-                    valueText
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                } else {
+                    HStack(alignment: .firstTextBaseline, spacing: 10) {
+                        Text(title).font(.barMono).foregroundStyle(BarPalette.sub)
+                            .frame(width: titleWidth, alignment: .leading)
+                        valueText.frame(maxWidth: .infinity, alignment: .leading)
+                        badge
+                    }
                 }
             }
             .padding(.vertical, 9)

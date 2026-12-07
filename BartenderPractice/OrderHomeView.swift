@@ -40,9 +40,7 @@ struct OrderHomeView: View {
 
     private var topBar: some View {
         HStack {
-            Text("조주기능사 실기 · \(CocktailData.all.count)잔")
-                .font(.barMono)
-                .foregroundStyle(BarPalette.sub)
+            // 첫 화면에는 앱 이름을 띄우지 않는다. 큰 글자 답 한 줄부터 시작한다.
             Spacer()
             NavigationLink(value: Route.settings) {
                 Image(systemName: "gearshape")
@@ -63,7 +61,7 @@ struct OrderHomeView: View {
         case (true, true): detail = "\(retry)잔은 다시 봐야 하고, \(notYet)잔은 아직 안 만들어 봤어요"
         case (true, false): detail = "\(retry)잔은 다시 봐야 해요"
         case (false, true): detail = "\(notYet)잔은 아직 안 만들어 봤어요"
-        case (false, false): detail = "가장 최근 점수가 모두 \(ScoreBreakdown.passLine)점을 넘었어요"
+        case (false, false): detail = "최근 두 번 모두 \(ScoreBreakdown.passLine)점 이상이에요"
         }
         return VStack(alignment: .leading, spacing: 4) {
             Text(ready == total ? "\(total)잔 모두 합격선" : "\(ready)잔은 합격선")
@@ -84,6 +82,7 @@ struct OrderHomeView: View {
                 legendItem(.notYet)
             }
             .accessibilityHidden(true)
+            rule
 
             // 칸이 작아 누르기 어려울 때를 위한 길: 베이스별 레시피 목록.
             NavigationLink(value: Route.recipeList) {
@@ -104,6 +103,13 @@ struct OrderHomeView: View {
             CupCell(status: status).frame(width: 16, height: 16)
             Text(status.label).font(.body).foregroundStyle(BarPalette.sub)
         }
+    }
+
+    /// 합격선이 무엇인지 한 줄로. 한 번 잘 만든 잔이 왜 아직 초록이 아닌지 알 수 있게.
+    private var rule: some View {
+        Text("합격선은 최근 두 번 모두 \(ScoreBreakdown.passLine)점 이상인 잔이에요")
+            .font(.body)
+            .foregroundStyle(BarPalette.sub)
     }
 
     private func actions(_ board: CupBoard) -> some View {
@@ -187,8 +193,9 @@ struct CupSheet: View {
 
     private var statusLine: String {
         let status = board.status(of: cocktail)
-        guard let score = board.latest[cocktail.id] else { return status.label }
-        return "\(status.label) · 최근 \(score)점"
+        let scores = board.recent[cocktail.id] ?? []
+        guard !scores.isEmpty else { return status.label }
+        return "\(status.label) · 최근 " + scores.map { "\($0)점" }.joined(separator: ", ")
     }
 
     var body: some View {
@@ -215,6 +222,7 @@ struct CupSheet: View {
 struct TicketRecipe: View {
     let cocktail: Cocktail
     var caption: String
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
@@ -268,15 +276,20 @@ struct TicketRecipe: View {
     private func row<Content: View>(_ title: String, @ViewBuilder content: () -> Content) -> some View {
         VStack(alignment: .leading, spacing: 0) {
             Rectangle().fill(BarPalette.line).frame(height: 1)
-            ViewThatFits(in: .horizontal) {
-                HStack(alignment: .firstTextBaseline, spacing: 12) {
-                    Text(title).font(.barMono).foregroundStyle(BarPalette.sub)
-                        .frame(width: 64, alignment: .leading)
-                    content().frame(maxWidth: .infinity, alignment: .leading)
-                }
-                VStack(alignment: .leading, spacing: 4) {
-                    Text(title).font(.barMono).foregroundStyle(BarPalette.sub)
-                    content()
+            Group {
+                if typeSize.isAccessibilitySize {
+                    // 큰 글씨에서는 이름과 내용을 위아래로 둔다.
+                    VStack(alignment: .leading, spacing: 4) {
+                        Text(title).font(.barMono).foregroundStyle(BarPalette.sub)
+                        content()
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                } else {
+                    HStack(alignment: .firstTextBaseline, spacing: 12) {
+                        Text(title).font(.barMono).foregroundStyle(BarPalette.sub)
+                            .frame(width: 64, alignment: .leading)
+                        content().frame(maxWidth: .infinity, alignment: .leading)
+                    }
                 }
             }
             .padding(.vertical, 10)

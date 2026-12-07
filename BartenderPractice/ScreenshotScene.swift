@@ -55,7 +55,10 @@ enum ScreenshotScene {
         for (cocktail, mark) in zip(CocktailData.all, pattern).reversed() {
             var a = Attempt(glass: cocktail.glass, method: cocktail.method, items: cocktail.items, garnish: cocktail.garnish)
             if mark == "c" { a.glass = nil; a.method = nil; a.garnish = nil }
-            history.add(cocktail: cocktail, score: Scorer.score(a, against: cocktail).breakdown, mode: .practice)
+            let score = Scorer.score(a, against: cocktail).breakdown
+            // 합격선은 최근 두 번이 모두 60점 이상이어야 한다.
+            history.add(cocktail: cocktail, score: score, mode: .practice)
+            if mark == "g" { history.add(cocktail: cocktail, score: score, mode: .practice) }
         }
     }
 }
