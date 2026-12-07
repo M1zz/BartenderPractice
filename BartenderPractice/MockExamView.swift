@@ -17,13 +17,28 @@ struct MockExamView: View {
     @State private var remaining = 7 * 60
     @State private var isFinished = false
     @State private var timedOut = false
+    /// 새 디자인이면 같은 흐름(3잔 · 7분)을 전표와 채점표 모양으로 보인다.
+    @AppStorage(NewDesign.key) private var newDesign = false
 
     private let timer = Timer.publish(every: 1, on: .main, in: .common).autoconnect()
 
     var body: some View {
         Group {
-            if isFinished {
+            if isFinished, newDesign {
+                OrderExamSummary(entries: entries, average: totalScore, timedOut: timedOut,
+                                 elapsed: 7 * 60 - remaining, onRestart: restart, onHome: { dismiss() })
+            } else if isFinished {
                 summary
+            } else if newDesign {
+                VStack(spacing: 0) {
+                    OrderExamBar(entries: entries, currentIndex: currentIndex, remaining: remaining)
+                    OrderPracticeView(cocktail: entries[currentIndex].cocktail, examMode: true) { attempt, result in
+                        entries[currentIndex].attempt = attempt
+                        entries[currentIndex].result = result
+                        advance()
+                    }
+                    .id(entries[currentIndex].id)
+                }
             } else {
                 VStack(spacing: 0) {
                     examBar

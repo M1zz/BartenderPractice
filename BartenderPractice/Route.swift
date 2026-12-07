@@ -18,14 +18,22 @@ enum Route: Hashable {
         case .recipe(let cocktail):
             RecipeDetailView(cocktail: cocktail)
         case .practice(let cocktail):
-            PracticeFlowView(cocktail: cocktail)
+            DesignSwitch {
+                OrderPracticeView(cocktail: cocktail)
+            } current: {
+                PracticeFlowView(cocktail: cocktail)
+            }
         case .mockExam:
             MockExamView()
         case .settings:
             SettingsView()
         case .examResult(let cocktail, let attempt, let result):
-            ResultView(cocktail: cocktail, attempt: attempt, result: result,
-                       onRetry: {}, onDone: {}, hidesBackButton: false)
+            DesignSwitch {
+                ScoreSheetView(cocktail: cocktail, attempt: attempt, result: result)
+            } current: {
+                ResultView(cocktail: cocktail, attempt: attempt, result: result,
+                           onRetry: {}, onDone: {}, hidesBackButton: false)
+            }
         }
     }
 }

@@ -27,6 +27,8 @@ enum BartenderSpec: LeeoAppSpec {
     )
 
     static var roadmap: [LeeoRoadmapItem] {[
+        // 새 짜임 "주문 전표와 채점표". 만드는 동안에는 스위치로 먼저 켜 볼 수 있다.
+        .newDesign(),
         .init(id: "practice.wrongOnly", status: .planned,
               title: NSLocalizedString("틀린 칵테일만 다시 풀기", comment: "Roadmap item"),
               detail: NSLocalizedString("자주 틀리는 잔만 모아 집중해서 연습해요.", comment: "Roadmap item detail")),
