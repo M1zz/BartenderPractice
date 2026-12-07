@@ -4,16 +4,47 @@ import LeeoKit
 @main
 struct BartenderPracticeApp: App {
     @StateObject private var history = HistoryStore()
+    @AppStorage("hasSeenOnboarding") private var hasSeenOnboarding = false
 
-    init() { LeeoKit.bootstrap(BartenderSpec.self) }
+    init() {
+        LeeoKit.bootstrap(BartenderSpec.self)
+        #if DEBUG
+        // `-ForceOnboarding`: 쓰던 사람이어도 안내를 띄운다. 출시 빌드에는 없다.
+        if ProcessInfo.processInfo.arguments.contains("-ForceOnboarding") {
+            UserDefaults.standard.set(false, forKey: "hasSeenOnboarding")
+            return
+        }
+        #endif
+        // 기록이 있는 기존 사용자는 이미 본 것으로 친다.
+        if UserDefaults.standard.data(forKey: "practice.history.v1") != nil {
+            UserDefaults.standard.set(true, forKey: "hasSeenOnboarding")
+        }
+    }
+
+    /// 스크린샷 · 시험 실행에는 온보딩을 띄우지 않는다.
+    private var isAutomatedLaunch: Bool {
+        UserDefaults.standard.string(forKey: "ScreenshotScene") != nil
+            || ProcessInfo.processInfo.environment["XCTestConfigurationFilePath"] != nil
+            || ProcessInfo.processInfo.arguments.contains("-UITesting")
+    }
 
     var body: some Scene {
         WindowGroup {
-            HomeView()
-                .environmentObject(history)
-                // List section headers default to footnote size; keep them at headline or larger.
-                .headerProminence(.increased)
-                .leeoCelebrations(appName: BartenderSpec.displayName)
+            if hasSeenOnboarding || isAutomatedLaunch {
+                HomeView()
+                    .environmentObject(history)
+                    // List section headers default to footnote size; keep them at headline or larger.
+                    .headerProminence(.increased)
+                    // 축하 · 업데이트 카드 · 추천은 온보딩이 끝난 뒤에만 붙는다.
+                    .leeoCelebrations(appName: BartenderSpec.displayName)
+            } else {
+                OnboardingView { completed, start in
+                    LeeoAnalyticsCenter.track(.custom(name: completed ? "onboarding_completed" : "onboarding_skipped",
+                                                      parameters: [:]))
+                    ShortcutInbox.shared.pending = start
+                    hasSeenOnboarding = true
+                }
+            }
         }
     }
 }
