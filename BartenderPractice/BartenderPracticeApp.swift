@@ -3,7 +3,7 @@ import LeeoKit
 
 @main
 struct BartenderPracticeApp: App {
-    @StateObject private var history = HistoryStore()
+    @StateObject private var history = HistoryStore.shared
     @AppStorage("hasSeenOnboarding") private var hasSeenOnboarding = false
 
     init() {
@@ -37,6 +37,11 @@ struct BartenderPracticeApp: App {
                     .headerProminence(.increased)
                     // 축하 · 업데이트 카드 · 추천은 온보딩이 끝난 뒤에만 붙는다.
                     .leeoCelebrations(appName: BartenderSpec.displayName)
+                    // 시험 칵테일 40종을 Spotlight · Siri 가 이름으로 찾게
+                    .task {
+                        await CocktailEntity.reindex()
+                        BartenderShortcuts.updateAppShortcutParameters()
+                    }
             } else {
                 OnboardingView { completed, start in
                     LeeoAnalyticsCenter.track(.custom(name: completed ? "onboarding_completed" : "onboarding_skipped",

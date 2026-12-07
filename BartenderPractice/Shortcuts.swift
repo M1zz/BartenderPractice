@@ -46,5 +46,33 @@ struct BartenderShortcuts: AppShortcutsProvider {
             shortTitle: "모의고사",
             systemImageName: "timer"
         )
+        AppShortcut(
+            intent: CocktailRecipeIntent(),
+            phrases: [
+                "\(.applicationName)에서 \(\.$cocktail) 레시피 알려줘",
+                "\(.applicationName) \(\.$cocktail) 레시피",
+                "\(.applicationName)에서 레시피 알려줘"
+            ],
+            shortTitle: "칵테일 레시피",
+            systemImageName: "list.bullet.rectangle"
+        )
+        AppShortcut(
+            intent: PracticeCocktailIntent(),
+            phrases: [
+                "\(.applicationName)에서 \(\.$cocktail) 실습",
+                "\(.applicationName) \(\.$cocktail) 연습할래"
+            ],
+            shortTitle: "칵테일 실습",
+            systemImageName: "wineglass"
+        )
+        AppShortcut(
+            intent: PracticeStatsIntent(),
+            phrases: [
+                "\(.applicationName) 내 연습 어때",
+                "\(.applicationName)에서 연습 기록 알려줘"
+            ],
+            shortTitle: "내 연습 기록",
+            systemImageName: "chart.bar"
+        )
     }
 }

@@ -40,6 +40,76 @@
           }
         }
       }
+    },
+    "${applicationName}에서 ${cocktail} 레시피 알려줘": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${applicationName}에서 ${cocktail} 레시피 알려줘"
+          }
+        }
+      }
+    },
+    "${applicationName} ${cocktail} 레시피": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${applicationName} ${cocktail} 레시피"
+          }
+        }
+      }
+    },
+    "${applicationName}에서 레시피 알려줘": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${applicationName}에서 레시피 알려줘"
+          }
+        }
+      }
+    },
+    "${applicationName}에서 ${cocktail} 실습": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${applicationName}에서 ${cocktail} 실습"
+          }
+        }
+      }
+    },
+    "${applicationName} ${cocktail} 연습할래": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${applicationName} ${cocktail} 연습할래"
+          }
+        }
+      }
+    },
+    "${applicationName} 내 연습 어때": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${applicationName} 내 연습 어때"
+          }
+        }
+      }
+    },
+    "${applicationName}에서 연습 기록 알려줘": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${applicationName}에서 연습 기록 알려줘"
+          }
+        }
+      }
     }
   },
   "version": "1.0"

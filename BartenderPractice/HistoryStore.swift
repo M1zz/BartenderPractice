@@ -15,6 +15,9 @@ struct PracticeRecord: Identifiable, Codable, Hashable {
 
 @MainActor
 final class HistoryStore: ObservableObject {
+    /// 앱과 Siri · 단축어가 함께 보는 연습 기록.
+    static let shared = HistoryStore()
+
     @Published private(set) var records: [PracticeRecord] = []
 
     private let key = "practice.history.v1"
