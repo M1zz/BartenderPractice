@@ -37,6 +37,8 @@ struct BartenderPracticeApp: App {
                     .headerProminence(.increased)
                     // 축하 · 업데이트 카드 · 추천은 온보딩이 끝난 뒤에만 붙는다.
                     .leeoCelebrations(appName: BartenderSpec.displayName)
+                    // 연습을 마친 뒤 즐겁게 쓰는지 한 번 묻는다 (만족 → 리뷰, 아쉬움 → 의견)
+                    .leeoSatisfactionCheck(BartenderSpec.self)
                     // 시험 칵테일 40종을 Spotlight · Siri 가 이름으로 찾게
                     .task {
                         await CocktailEntity.reindex()

@@ -1,5 +1,6 @@
 import Foundation
 import Combine
+import LeeoKit
 
 struct PracticeRecord: Identifiable, Codable, Hashable {
     enum Mode: String, Codable { case practice, exam }
@@ -33,6 +34,8 @@ final class HistoryStore: ObservableObject {
         records.insert(record, at: 0)
         if records.count > maxRecords { records = Array(records.prefix(maxRecords)) }
         save()
+        // 한 잔을 끝까지 만들어 채점받았다 — 리뷰를 물어도 되는 때의 근거 (LeeoKit)
+        LeeoEngagement.shared.registerSignificantEvent()
     }
 
     func clear() {
