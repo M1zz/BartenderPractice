@@ -1,5 +1,19 @@
 # 릴리즈 노트
 
+## 2026.50.2
+
+### 앱스토어 (한국어, ko)
+
+이제 영어로도 쓸 수 있어요
+영어 화면은 잔과 재료를 바 용어로 보여 줘요
+Siri와 단축어도 영어로 말할 수 있어요
+
+### App Store (English, en)
+
+Bartender Practice is now in English
+Glasses and ingredients use standard bar terms
+Siri and Shortcuts work in English too
+
 ## 2026.50.1
 
 ### 앱스토어 (한국어, ko)

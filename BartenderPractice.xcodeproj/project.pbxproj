@@ -96,6 +96,7 @@
 			hasScannedForEncodings = 0;
 			knownRegions = (
 				ko,
+				en,
 				Base,
 			);
 			mainGroup = B7A1C0DE000000000000A003;
@@ -342,7 +343,7 @@
 			repositoryURL = "https://github.com/M1zz/LeeoKit.git";
 			requirement = {
 				kind = upToNextMajorVersion;
-				minimumVersion = 3.69.0;
+				minimumVersion = 3.73.3;
 			};
 		};
 /* End XCRemoteSwiftPackageReference section */

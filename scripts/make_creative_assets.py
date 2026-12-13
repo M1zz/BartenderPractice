@@ -34,6 +34,7 @@ SPEC = {
 # 눈썹글은 그 나라 검색어다.
 SEARCH = {
     "ko": ("조주기능사 실기", "골라 보며<br>외우는 레시피", "잔, 재료, 조주법, 가니쉬를 고르면 바로 채점"),
+    "en": ("Bartender exam practice", "Learn recipes<br>by making them", "Pick the glass, ingredients, method and garnish, then get scored"),
 }
 
 # 헤더는 처음 온 사람에게 **한 가지 약속**만 한다(Apple: 단일한 생각, 빽빽하지 않게).
@@ -41,7 +42,12 @@ SEARCH = {
 # ⚠️ 기계번역하지 않는다. 각 언어에서 짧게 읽히는 말로 따로 쓴다. 높임은 그 언어 스크린샷과 맞춘다.
 HEADER = {
     "ko": ("조주기능사 실기 연습", "읽는 대신<br>직접 골라 보며 외우기"),
+    "en": ("Bartender exam practice", "Don't just read recipes.<br>Build every drink."),
 }
+
+def raw(lang):
+    """그 언어 화면으로 찍은 원본. 한국어는 raw/ 바로 아래, 그 밖은 raw/<언어>/."""
+    return RAW if lang == "ko" else RAW / lang
 
 # ⚠️ 바탕 · 글자색은 기존 스크린샷(make_marketing_screenshots.py)과 같다. 다르면 페이지에서
 #    헤더만 남의 앱처럼 보인다.
@@ -108,7 +114,7 @@ def search_html(lang):
     # 기기는 안전 영역 오른쪽 몫에 서서, 위아래로 넘쳐 화면 밖까지 이어진다(기기 그림은 잘려도 된다).
     ph_w = 1040
     ph_left = l + col + int(sw * 0.04)
-    img = (RAW / "02-practice.png").as_uri()
+    img = (raw(lang) / "02-practice.png").as_uri()
     return f"""
 <div class="glow" style="left:{ph_left - 300}px;top:500px;width:1700px;height:1700px;background:rgba(196,99,63,.16)"></div>
 <div class="glow" style="left:{l - 700}px;top:{t - 500}px;width:1400px;height:1000px;background:rgba(196,99,63,.06)"></div>
@@ -124,8 +130,8 @@ def header_html(lang):
     W, H, (l, t, r, b) = SPEC["header"]
     eyebrow, headline = HEADER[lang]
     sw, sh = r - l, b - t
-    left_img = (RAW / "03-result.png").as_uri()
-    right_img = (RAW / "02-practice.png").as_uri()
+    left_img = (raw(lang) / "03-result.png").as_uri()
+    right_img = (raw(lang) / "02-practice.png").as_uri()
     return f"""
 <div class="glow" style="left:{l - 200}px;top:{t - 400}px;width:{sw + 400}px;height:{sh + 800}px;background:rgba(196,99,63,.12)"></div>
 {phone(left_img, 300, 360, 640, -9)}
@@ -175,11 +181,6 @@ def render(lang, kind):
         raise SystemExit(f"Chrome 이 그리지 못했다: {out_png}")
     shutil.move(tmp_png, out_png)
     print(f"rendered {out_png}")
-    # 영국 페이지는 미국과 같은 그림을 쓴다
-    if lang == "en":
-        gb = OUT / "en-GB"
-        gb.mkdir(parents=True, exist_ok=True)
-        shutil.copyfile(out_png, gb / out_png.name)
 
 
 if __name__ == "__main__":

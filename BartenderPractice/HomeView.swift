@@ -85,9 +85,9 @@ struct HomeView: View {
             if !history.records.isEmpty {
                 Section("나의 기록") {
                     HStack {
-                        StatTile(title: "평균", value: "\(history.averageScore ?? 0)점")
+                        StatTile(title: "평균", value: String(localized: "\(history.averageScore ?? 0)점"))
                         StatTile(title: "합격률", value: "\(history.passRate ?? 0)%")
-                        StatTile(title: "연습 횟수", value: "\(history.records.count)회")
+                        StatTile(title: "연습 횟수", value: String(localized: "\(history.records.count)회"))
                     }
                     .listRowInsets(EdgeInsets(top: 8, leading: 16, bottom: 8, trailing: 16))
                 }
@@ -114,7 +114,7 @@ struct HomeView: View {
                         if let cocktail = record.cocktail {
                             HStack {
                                 VStack(alignment: .leading, spacing: 2) {
-                                    Text(cocktail.name)
+                                    Text(cocktail.displayName)
                                     Text(record.date, format: .dateTime.month().day().hour().minute())
                                         .font(.body)
                                         .foregroundStyle(.secondary)
@@ -155,8 +155,8 @@ struct HomeView: View {
 struct ModeRow: View {
     let icon: String
     let color: Color
-    let title: String
-    let subtitle: String
+    let title: LocalizedStringKey
+    let subtitle: LocalizedStringKey
 
     var body: some View {
         HStack(spacing: 14) {
@@ -177,7 +177,7 @@ struct ModeRow: View {
 }
 
 struct StatTile: View {
-    let title: String
+    let title: LocalizedStringKey
     let value: String
 
     var body: some View {

@@ -19,7 +19,11 @@ struct CocktailEntity: AppEntity {
     let englishName: String
 
     var displayRepresentation: DisplayRepresentation {
-        DisplayRepresentation(title: "\(name)", subtitle: "\(englishName)")
+        // 한국어는 한글 이름 + 영어 이름, 그 밖의 언어는 영어 이름만.
+        guard let cocktail, let original = cocktail.originalName else {
+            return DisplayRepresentation(title: "\(englishName)")
+        }
+        return DisplayRepresentation(title: "\(cocktail.displayName)", subtitle: "\(original)")
     }
 
     init(_ cocktail: Cocktail) {
@@ -42,7 +46,7 @@ struct CocktailEntity: AppEntity {
 extension CocktailEntity: IndexedEntity {
     var attributeSet: CSSearchableItemAttributeSet {
         let set = defaultAttributeSet
-        set.alternateNames = [englishName]
+        set.alternateNames = [name, englishName]
         set.textContent = cocktail?.recipeText
         return set
     }
@@ -51,7 +55,7 @@ extension CocktailEntity: IndexedEntity {
 /// 단축어에서 글을 받는 동작으로 넘기면 레시피 전체가 간다.
 extension CocktailEntity: Transferable {
     static var transferRepresentation: some TransferRepresentation {
-        ProxyRepresentation { $0.cocktail?.recipeText ?? $0.name }
+        ProxyRepresentation { $0.cocktail?.recipeText ?? $0.englishName }
     }
 }
 
@@ -81,21 +85,28 @@ extension CocktailData {
 
 extension Cocktail {
     /// "맨해튼 (Manhattan)" · 잔 · 기법 · 재료 한 줄씩 · 가니쉬 · 팁. 메모 · 미리 알림에 그대로 붙는다.
+    /// 잔 · 기법 · 재료는 시험 용어(영어)로 적는다. 한국어가 아닌 화면은 영어 이름만.
     var recipeText: String {
-        var lines = ["\(name) (\(englishName))", "\(glass.rawValue) · \(method.rawValue)"]
+        let title = originalName.map { "\(name) (\($0))" } ?? englishName
+        var lines = [title, "\(glass.rawValue) · \(method.rawValue)"]
         lines += items.map { item in
-            [item.ingredient.rawValue, item.amount.rawValue, item.note].compactMap { $0 }.joined(separator: " ")
+            [item.ingredient.termName, item.amount.rawValue, item.note].compactMap { $0 }.joined(separator: " ")
         }
-        lines.append("가니쉬: \(garnish.rawValue)")
-        if let tip { lines.append("팁: \(tip)") }
+        lines.append(String(localized: "가니쉬: \(garnish.displayName)"))
+        if let tip = localizedTip { lines.append(String(localized: "팁: \(tip)")) }
         return lines.joined(separator: "\n")
     }
 
     /// Siri 가 읽는 한 문장 — "맨해튼: Cocktail Glass · Stir. Bourbon Whiskey 1 1/2 oz, … 가니쉬 Cherry (체리)."
     var spokenRecipe: String {
-        let parts = items.map { "\($0.ingredient.rawValue) \($0.amount.rawValue)" }.joined(separator: ", ")
-        return "\(name): \(glass.rawValue) · \(method.rawValue). \(parts). 가니쉬 \(garnish.rawValue)."
+        let parts = items.map { "\($0.ingredient.termName) \($0.amount.rawValue)" }.joined(separator: ", ")
+        return String(localized: "\(displayName): \(glass.rawValue) · \(method.rawValue). \(parts). 가니쉬 \(garnish.displayName).")
     }
+}
+
+extension Ingredient {
+    /// 레시피 글에 적는 시험 용어. 한국어는 원래 적던 그대로, 그 밖은 한글 없는 영어 이름.
+    var termName: String { AppLanguage.isKorean ? rawValue : displayName }
 }
 
 // MARK: - 인텐트
@@ -166,7 +177,7 @@ struct PracticeStatsIntent: AppIntent {
         let count = history.records.count
         if let worst = weakest.first, worst.average < ScoreBreakdown.passLine {
             return .result(value: weakest.map { CocktailEntity($0.cocktail) },
-                           dialog: "\(count)번 연습했고 평균 \(average)점, 합격률 \(rate)%예요. 가장 약한 건 \(worst.cocktail.name)(\(worst.average)점)이에요.")
+                           dialog: "\(count)번 연습했고 평균 \(average)점, 합격률 \(rate)%예요. 가장 약한 건 \(worst.cocktail.displayName)(\(worst.average)점)이에요.")
         }
         return .result(value: weakest.map { CocktailEntity($0.cocktail) },
                        dialog: "\(count)번 연습했고 평균 \(average)점, 합격률 \(rate)%예요.")

@@ -63,7 +63,7 @@ struct OrderPracticeView: View {
         .sheet(isPresented: $showRecipeHint) {
             NavigationStack {
                 ScrollView {
-                    TicketRecipe(cocktail: cocktail, caption: "레시피 힌트")
+                    TicketRecipe(cocktail: cocktail, caption: String(localized: "레시피 힌트"))
                         .padding(16)
                         .barColumn()
                 }
@@ -107,7 +107,7 @@ struct OrderPracticeView: View {
         .safeAreaInset(edge: .bottom) { stepButton }
     }
 
-    private var stepCaption: String {
+    private var stepCaption: LocalizedStringKey {
         switch step {
         case .glass: return "잔 · 하나를 고르세요"
         case .ingredients: return "재료 · 넣을 것을 모두 고르세요"
@@ -161,27 +161,29 @@ struct OrderPracticeView: View {
 
     @ViewBuilder
     private var ticketName: some View {
-        Text(cocktail.name).font(.title2.weight(.heavy))
-        Text(cocktail.englishName).font(.body).foregroundStyle(BarPalette.sub)
+        Text(cocktail.displayName).font(.title2.weight(.heavy))
+        if let original = cocktail.originalName {
+            Text(original).font(.body).foregroundStyle(BarPalette.sub)
+        }
     }
 
     private func slotTitle(_ slot: Step) -> String {
         switch slot {
-        case .glass: return "잔"
-        case .ingredients: return "재료"
-        case .method: return "조주법"
-        case .garnish: return "가니쉬"
+        case .glass: return String(localized: "잔")
+        case .ingredients: return String(localized: "재료")
+        case .method: return String(localized: "조주법")
+        case .garnish: return String(localized: "가니쉬")
         }
     }
 
     private func slotValue(_ slot: Step) -> String? {
         switch slot {
-        case .glass: return attempt.glass?.koreanName
+        case .glass: return attempt.glass?.displayName
         case .ingredients:
             guard !attempt.items.isEmpty else { return nil }
-            return attempt.items.map { "\($0.ingredient.koreanName) \($0.amount.rawValue)" }.joined(separator: ", ")
-        case .method: return attempt.method?.koreanName
-        case .garnish: return attempt.garnish?.rawValue
+            return attempt.items.map { "\($0.ingredient.displayName) \($0.amount.rawValue)" }.joined(separator: ", ")
+        case .method: return attempt.method?.displayName
+        case .garnish: return attempt.garnish?.displayName
         }
     }
 
@@ -300,7 +302,8 @@ private struct TicketSlot: View {
         .contentShape(Rectangle())
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(title)
-        .accessibilityValue([value ?? "비어 있음", isCurrent ? "고르는 중" : nil].compactMap { $0 }.joined(separator: ", "))
+        .accessibilityValue([value ?? String(localized: "비어 있음"), isCurrent ? String(localized: "고르는 중") : nil]
+            .compactMap { $0 }.joined(separator: ", "))
     }
 
     private var valueText: some View {
@@ -357,7 +360,7 @@ private struct OrderGlassPicker: View {
                     VStack(spacing: 6) {
                         GlassIcon(glass: glass, size: 48, lineWidth: isSelected ? 2.5 : 1.5)
                             .foregroundStyle(isSelected ? BarPalette.coral : BarPalette.ink)
-                        Text(glass.koreanName)
+                        Text(glass.displayName)
                             .font(.body.weight(isSelected ? .bold : .regular))
                             .multilineTextAlignment(.center)
                             .foregroundStyle(BarPalette.ink)
@@ -410,7 +413,7 @@ private struct OrderIngredientPicker: View {
                 let ingredients = filtered(in: category)
                 if !ingredients.isEmpty {
                     VStack(alignment: .leading, spacing: 8) {
-                        Text(category.rawValue).font(.barMono).foregroundStyle(BarPalette.sub)
+                        Text(category.displayName).font(.barMono).foregroundStyle(BarPalette.sub)
                         FlowLayout(spacing: 8) {
                             ForEach(ingredients) { ingredient in
                                 chip(ingredient)
@@ -429,7 +432,7 @@ private struct OrderIngredientPicker: View {
         } label: {
             HStack(spacing: 4) {
                 if isSelected { Image(systemName: "checkmark").font(.body.weight(.bold)) }
-                Text(ingredient.koreanName)
+                Text(ingredient.displayName)
                     .font(.body.weight(isSelected ? .bold : .regular))
                     .multilineTextAlignment(.leading)
             }
@@ -439,15 +442,14 @@ private struct OrderIngredientPicker: View {
             .modifier(ChoiceBox(isSelected: isSelected))
         }
         .buttonStyle(.plain)
-        .accessibilityLabel("\(ingredient.koreanName), \(ingredient.rawValue)")
+        .accessibilityLabel([ingredient.displayName, ingredient.originalName].compactMap { $0 }.joined(separator: ", "))
     }
 
     private func filtered(in category: IngredientCategory) -> [Ingredient] {
         Ingredient.allCases.filter { ingredient in
             guard ingredient.category == category else { return false }
             guard !searchText.isEmpty else { return true }
-            return ingredient.koreanName.localizedCaseInsensitiveContains(searchText)
-                || ingredient.rawValue.localizedCaseInsensitiveContains(searchText)
+            return ingredient.matches(searchText)
         }
     }
 
@@ -455,8 +457,10 @@ private struct OrderIngredientPicker: View {
         VStack(spacing: 0) {
             HStack(spacing: 8) {
                 VStack(alignment: .leading, spacing: 0) {
-                    Text(ingredient.koreanName).font(.body.weight(.semibold))
-                    Text(ingredient.rawValue).font(.body).foregroundStyle(BarPalette.sub)
+                    Text(ingredient.displayName).font(.body.weight(.semibold))
+                    if let original = ingredient.originalName {
+                        Text(original).font(.body).foregroundStyle(BarPalette.sub)
+                    }
                 }
                 Spacer(minLength: 4)
                 Picker("용량", selection: Binding(
@@ -469,7 +473,7 @@ private struct OrderIngredientPicker: View {
                 }
                 .pickerStyle(.menu)
                 .tint(BarPalette.coral)
-                .accessibilityLabel("\(ingredient.koreanName) 용량")
+                .accessibilityLabel("\(ingredient.displayName) 용량")
                 Button {
                     withAnimation(.easeInOut(duration: 0.15)) { attempt.toggle(ingredient) }
                 } label: {
@@ -479,7 +483,7 @@ private struct OrderIngredientPicker: View {
                         .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
-                .accessibilityLabel("\(ingredient.koreanName) 빼기")
+                .accessibilityLabel("\(ingredient.displayName) 빼기")
             }
             .padding(.vertical, 4)
             Rectangle().fill(BarPalette.line).frame(height: 1)
@@ -500,11 +504,13 @@ private struct OrderMethodPicker: View {
                 Button { onPick(method) } label: {
                     VStack(alignment: .leading, spacing: 2) {
                         HStack(alignment: .firstTextBaseline, spacing: 8) {
-                            Text(method.koreanName).font(.headline)
+                            Text(method.displayName).font(.headline)
                                 .foregroundStyle(isSelected ? BarPalette.coral : BarPalette.ink)
-                            Text(method.rawValue).font(.body).foregroundStyle(BarPalette.sub)
+                            if let original = method.originalName {
+                                Text(original).font(.body).foregroundStyle(BarPalette.sub)
+                            }
                         }
-                        Text(method.detail).font(.body).foregroundStyle(BarPalette.sub)
+                        Text(method.localizedDetail).font(.body).foregroundStyle(BarPalette.sub)
                             .multilineTextAlignment(.leading)
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)
@@ -529,7 +535,7 @@ private struct OrderGarnishPicker: View {
                 let isSelected = selection == garnish
                 Button { onPick(garnish) } label: {
                     HStack(spacing: 8) {
-                        Text(garnish.rawValue)
+                        Text(garnish.displayName)
                             .font(.body.weight(isSelected ? .bold : .regular))
                             .foregroundStyle(isSelected ? BarPalette.coral : BarPalette.ink)
                             .multilineTextAlignment(.leading)

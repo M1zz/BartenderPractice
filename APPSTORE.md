@@ -117,10 +117,10 @@ Cocktails with low averages are picked out so you can practice them again.
 Browse all 40 exam recipes by base: whiskey, brandy, vodka, gin, rum, tequila, liqueur, wine, Korean traditional liquor and non-alcoholic.
 
 Siri and Shortcuts
-Start random practice or a mock exam with Siri or Shortcuts.
+Ask Siri for any exam recipe, or start random practice or a mock exam with Siri or Shortcuts.
 
 Good to know
-The app is in Korean. Recipes follow the 2025 NCS standard recipes. Before your exam, always check the latest recipes published by HRD Korea.
+Recipes follow the 2025 NCS standard recipes. Before your exam, always check the latest recipes published by HRD Korea.
 Your practice history stays on this device. No sign-up or login needed.
 
 ### 키워드
@@ -129,15 +129,15 @@ mixology,recipe,exam,quiz,certificate,garnish,shake,stir,whiskey,gin,rum,vodka,b
 
 ### 지원 URL
 
-https://m1zz.github.io/BartenderPractice/support.html
+https://m1zz.github.io/BartenderPractice/en/support.html
 
 ### 개인정보처리방침 URL
 
-https://m1zz.github.io/BartenderPractice/privacy.html
+https://m1zz.github.io/BartenderPractice/en/privacy.html
 
 ### 마케팅 URL
 
-https://m1zz.github.io/BartenderPractice/
+https://m1zz.github.io/BartenderPractice/en/
 
 ## 심사 메모
 

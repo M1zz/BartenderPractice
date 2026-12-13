@@ -12,20 +12,20 @@ struct ScoreSheetView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 0) {
-                ScoreSheetHeader(caption: "채점표 · \(cocktail.name)", score: result.breakdown.total,
+                ScoreSheetHeader(caption: String(localized: "채점표 · \(cocktail.displayName)"), score: result.breakdown.total,
                                  isPassed: result.breakdown.isPassed)
                     .padding(.bottom, 12)
 
                 ScoreSheetRow(title: "잔", points: result.breakdown.glass, max: ScoreBreakdown.glassMax,
-                              lines: compare(chosen: attempt.glass?.koreanName, expected: cocktail.glass.koreanName,
+                              lines: compare(chosen: attempt.glass?.displayName, expected: cocktail.glass.displayName,
                                              isCorrect: result.breakdown.glass == ScoreBreakdown.glassMax))
                 ScoreSheetRow(title: "조주법", points: result.breakdown.method, max: ScoreBreakdown.methodMax,
-                              lines: compare(chosen: attempt.method?.koreanName, expected: cocktail.method.koreanName,
+                              lines: compare(chosen: attempt.method?.displayName, expected: cocktail.method.displayName,
                                              isCorrect: result.breakdown.method == ScoreBreakdown.methodMax))
                 ScoreSheetRow(title: "재료", points: result.breakdown.ingredients, max: ScoreBreakdown.ingredientsMax,
                               lines: ingredientLines)
                 ScoreSheetRow(title: "가니쉬", points: result.breakdown.garnish, max: ScoreBreakdown.garnishMax,
-                              lines: compare(chosen: attempt.garnish?.rawValue, expected: cocktail.garnish.rawValue,
+                              lines: compare(chosen: attempt.garnish?.displayName, expected: cocktail.garnish.displayName,
                                              isCorrect: result.breakdown.garnish == ScoreBreakdown.garnishMax))
                 Rectangle().fill(BarPalette.line).frame(height: 1)
 
@@ -35,7 +35,7 @@ struct ScoreSheetView: View {
                         .foregroundStyle(BarPalette.sub)
                         .padding(.top, 12)
                 }
-                if let tip = cocktail.tip {
+                if let tip = cocktail.localizedTip {
                     Text("팁 · \(tip)")
                         .font(.body)
                         .foregroundStyle(BarPalette.sub)
@@ -72,25 +72,26 @@ struct ScoreSheetView: View {
     /// 맞은 줄은 정답만, 틀린 줄은 내가 고른 것과 정답.
     private func compare(chosen: String?, expected: String, isCorrect: Bool) -> [ScoreSheetRow.Line] {
         if isCorrect { return [.init(text: expected, isAnswer: false)] }
-        return [.init(text: "선택: \(chosen ?? "고르지 않음")", isAnswer: false),
-                .init(text: "정답: \(expected)", isAnswer: true)]
+        return [.init(text: String(localized: "선택: \(chosen ?? String(localized: "고르지 않음"))"), isAnswer: false),
+                .init(text: String(localized: "정답: \(expected)"), isAnswer: true)]
     }
 
     private var ingredientLines: [ScoreSheetRow.Line] {
         let wrong = result.checks.filter { $0.status != .correct }
         if wrong.isEmpty {
-            let all = cocktail.items.map { "\($0.ingredient.koreanName) \($0.amount.rawValue)" }.joined(separator: ", ")
+            let all = cocktail.items.map { "\($0.ingredient.displayName) \($0.amount.rawValue)" }.joined(separator: ", ")
             return [.init(text: all, isAnswer: false)]
         }
         return wrong.map { check in
-            let name = check.ingredient.koreanName
+            let name = check.ingredient.displayName
+            let chosen = check.chosen?.rawValue ?? "", expected = check.expected?.rawValue ?? ""
             switch check.status {
             case .wrongAmount:
-                return .init(text: "\(name): \(check.chosen?.rawValue ?? "") 로 골랐어요 → 정답 \(check.expected?.rawValue ?? "")", isAnswer: true)
+                return .init(text: String(localized: "\(name): \(chosen) 로 골랐어요 → 정답 \(expected)"), isAnswer: true)
             case .missing:
-                return .init(text: "\(name): 빠졌어요 → 정답 \(check.expected?.rawValue ?? "")", isAnswer: true)
+                return .init(text: String(localized: "\(name): 빠졌어요 → 정답 \(expected)"), isAnswer: true)
             case .extra, .correct:
-                return .init(text: "\(name): 레시피에 없는 재료 (−5점)", isAnswer: true)
+                return .init(text: String(localized: "\(name): 레시피에 없는 재료 (−5점)"), isAnswer: true)
             }
         }
     }
@@ -121,7 +122,7 @@ struct ScoreSheetHeader: View {
             }
         }
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel("\(caption), \(score)점, \(isPassed ? "합격" : "불합격"), 합격선 \(ScoreBreakdown.passLine)점")
+        .accessibilityLabel("\(caption), \(score)점, \(isPassed ? String(localized: "합격") : String(localized: "불합격")), 합격선 \(ScoreBreakdown.passLine)점")
         .accessibilityAddTraits(.isHeader)
     }
 
@@ -151,7 +152,7 @@ struct ScoreSheetRow: View {
         let isAnswer: Bool
     }
 
-    let title: String
+    let title: LocalizedStringKey
     let points: Int
     let max: Int
     var lines: [Line] = []
@@ -213,7 +214,7 @@ struct OrderExamBar: View {
                         if entry.result != nil {
                             Image(systemName: "checkmark").font(.body.weight(.bold)).foregroundStyle(BarPalette.olive)
                         }
-                        Text(entry.cocktail.name)
+                        Text(entry.cocktail.displayName)
                             .font(.body.weight(index == currentIndex ? .bold : .regular))
                     }
                     .padding(.horizontal, 8)
@@ -246,10 +247,10 @@ struct OrderExamSummary: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 0) {
-                ScoreSheetHeader(caption: "채점표 · 모의고사", score: average,
+                ScoreSheetHeader(caption: String(localized: "채점표 · 모의고사"), score: average,
                                  isPassed: average >= ScoreBreakdown.passLine)
-                Text(timedOut ? "제한시간 7분 초과. 미완성 칵테일은 0점 처리"
-                              : "소요시간 \(String(format: "%d:%02d", elapsed / 60, elapsed % 60))")
+                Text(timedOut ? String(localized: "제한시간 7분 초과. 미완성 칵테일은 0점 처리")
+                              : String(localized: "소요시간 \(String(format: "%d:%02d", elapsed / 60, elapsed % 60))"))
                     .font(.body)
                     .foregroundStyle(timedOut ? BarPalette.coral : BarPalette.sub)
                     .padding(.bottom, 12)
@@ -262,7 +263,7 @@ struct OrderExamSummary: View {
                         }
                         .buttonStyle(.plain)
                     } else {
-                        row(entry.cocktail, points: 0, detail: "미완성")
+                        row(entry.cocktail, points: 0, detail: String(localized: "미완성"))
                     }
                 }
                 Rectangle().fill(BarPalette.line).frame(height: 1)
@@ -298,11 +299,12 @@ struct OrderExamSummary: View {
     /// 틀린 항목 이름만 짧게. 자세한 것은 줄을 눌러 그 잔의 채점표에서 본다.
     private func detail(_ result: ScoreResult) -> String {
         let b = result.breakdown
-        let wrong = [b.glass < ScoreBreakdown.glassMax ? "잔" : nil,
-                     b.method < ScoreBreakdown.methodMax ? "조주법" : nil,
-                     b.ingredients < ScoreBreakdown.ingredientsMax ? "재료" : nil,
-                     b.garnish < ScoreBreakdown.garnishMax ? "가니쉬" : nil].compactMap { $0 }
-        return wrong.isEmpty ? "모두 맞음" : "틀린 곳: " + wrong.joined(separator: " · ")
+        let wrong = [b.glass < ScoreBreakdown.glassMax ? String(localized: "잔") : nil,
+                     b.method < ScoreBreakdown.methodMax ? String(localized: "조주법") : nil,
+                     b.ingredients < ScoreBreakdown.ingredientsMax ? String(localized: "재료") : nil,
+                     b.garnish < ScoreBreakdown.garnishMax ? String(localized: "가니쉬") : nil].compactMap { $0 }
+        return wrong.isEmpty ? String(localized: "모두 맞음")
+                             : String(localized: "틀린 곳: \(wrong.joined(separator: " · "))")
     }
 
     private func row(_ cocktail: Cocktail, points: Int, detail: String) -> some View {
@@ -312,7 +314,7 @@ struct OrderExamSummary: View {
                 BarMark(isCorrect: points >= ScoreBreakdown.passLine)
                     .frame(width: markWidth, alignment: .leading)
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(cocktail.name).font(.headline)
+                    Text(cocktail.displayName).font(.headline)
                     Text(detail).font(.body).foregroundStyle(BarPalette.sub)
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)

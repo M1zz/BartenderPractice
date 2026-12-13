@@ -10,8 +10,7 @@ struct RecipeListView: View {
             guard !searchText.isEmpty else { return true }
             return cocktail.name.localizedCaseInsensitiveContains(searchText)
                 || cocktail.englishName.localizedCaseInsensitiveContains(searchText)
-                || cocktail.items.contains { $0.ingredient.koreanName.localizedCaseInsensitiveContains(searchText)
-                                              || $0.ingredient.rawValue.localizedCaseInsensitiveContains(searchText) }
+                || cocktail.items.contains { $0.ingredient.matches(searchText) }
         }
     }
 
@@ -20,9 +19,9 @@ struct RecipeListView: View {
             Section {
                 ScrollView(.horizontal, showsIndicators: false) {
                     HStack(spacing: 8) {
-                        baseChip(nil, title: "전체")
+                        baseChip(nil, title: String(localized: "전체"))
                         ForEach(Base.allCases) { base in
-                            baseChip(base, title: base.rawValue)
+                            baseChip(base, title: base.displayName)
                         }
                     }
                     .padding(.vertical, 4)
@@ -66,8 +65,9 @@ struct CocktailRow: View {
             GlassIcon(glass: cocktail.glass, size: 36, lineWidth: 1.5)
                 .foregroundStyle(.secondary)
             VStack(alignment: .leading, spacing: 2) {
-                Text(cocktail.name).font(.headline)
-                Text("\(cocktail.englishName) · \(cocktail.base.rawValue) · \(cocktail.method.rawValue)")
+                Text(cocktail.displayName).font(.headline)
+                Text(([cocktail.originalName, cocktail.base.displayName, cocktail.method.rawValue] as [String?])
+                    .compactMap { $0 }.joined(separator: " · "))
                     .font(.body)
                     .foregroundStyle(.secondary)
             }
@@ -85,9 +85,11 @@ struct RecipeDetailView: View {
                 VStack(spacing: 8) {
                     GlassIcon(glass: cocktail.glass, size: 96, lineWidth: 2.5)
                         .foregroundStyle(Color.accentColor)
-                    Text(cocktail.name).font(.title.bold())
-                    Text(cocktail.englishName).foregroundStyle(.secondary)
-                    Text("\(cocktail.base.rawValue) 베이스")
+                    Text(cocktail.displayName).font(.title.bold())
+                    if let original = cocktail.originalName {
+                        Text(original).foregroundStyle(.secondary)
+                    }
+                    Text("\(cocktail.base.displayName) 베이스")
                         .font(.body)
                         .padding(.horizontal, 10).padding(.vertical, 4)
                         .background(Capsule().fill(Color.secondary.opacity(0.15)))
@@ -98,8 +100,8 @@ struct RecipeDetailView: View {
             }
 
             Section("잔 · 조주법") {
-                LabeledContent("Glass", value: cocktail.glass.koreanName)
-                LabeledContent("Method", value: cocktail.method.koreanName)
+                LabeledContent("Glass", value: cocktail.glass.displayName)
+                LabeledContent("Method", value: cocktail.method.displayName)
             }
 
             Section("재료") {
@@ -110,10 +112,12 @@ struct RecipeDetailView: View {
                             .foregroundStyle(.secondary)
                             .frame(width: 18)
                         VStack(alignment: .leading) {
-                            Text(item.ingredient.koreanName)
-                            Text(item.ingredient.rawValue)
-                                .font(.body)
-                                .foregroundStyle(.secondary)
+                            Text(item.ingredient.displayName)
+                            if let original = item.ingredient.originalName {
+                                Text(original)
+                                    .font(.body)
+                                    .foregroundStyle(.secondary)
+                            }
                         }
                         Spacer()
                         VStack(alignment: .trailing) {
@@ -127,10 +131,10 @@ struct RecipeDetailView: View {
             }
 
             Section("가니쉬") {
-                Text(cocktail.garnish.rawValue)
+                Text(cocktail.garnish.displayName)
             }
 
-            if let tip = cocktail.tip {
+            if let tip = cocktail.localizedTip {
                 Section("팁") {
                     Label(tip, systemImage: "lightbulb")
                 }

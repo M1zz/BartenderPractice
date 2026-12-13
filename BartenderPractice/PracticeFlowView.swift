@@ -8,10 +8,10 @@ struct PracticeFlowView: View {
 
         var title: String {
             switch self {
-            case .glass: return "잔 고르기"
-            case .ingredients: return "술·재료 고르기"
-            case .method: return "조주법 고르기"
-            case .garnish: return "가니쉬 고르기"
+            case .glass: return String(localized: "잔 고르기")
+            case .ingredients: return String(localized: "술·재료 고르기")
+            case .method: return String(localized: "조주법 고르기")
+            case .garnish: return String(localized: "가니쉬 고르기")
             }
         }
     }
@@ -97,11 +97,13 @@ struct PracticeFlowView: View {
                 Text("주문")
                     .font(.body.weight(.semibold))
                     .foregroundStyle(.secondary)
-                Text(cocktail.name)
+                Text(cocktail.displayName)
                     .font(.title2.bold())
-                Text(cocktail.englishName)
-                    .font(.body)
-                    .foregroundStyle(.secondary)
+                if let original = cocktail.originalName {
+                    Text(original)
+                        .font(.body)
+                        .foregroundStyle(.secondary)
+                }
                 Spacer()
             }
             HStack(spacing: 6) {
@@ -206,7 +208,7 @@ struct GlassPickerView: View {
                         VStack(spacing: 8) {
                             GlassIcon(glass: glass, size: 56)
                                 .foregroundStyle(isSelected ? Color.accentColor : Color.primary)
-                            Text(glass.koreanName)
+                            Text(glass.displayName)
                                 .font(.body)
                                 .multilineTextAlignment(.center)
                                 .foregroundStyle(.primary)
@@ -271,7 +273,7 @@ struct IngredientPickerView: View {
             ForEach(IngredientCategory.allCases) { category in
                 let ingredients = filtered(in: category)
                 if !ingredients.isEmpty {
-                    Section(category.rawValue) {
+                    Section(category.displayName) {
                         ForEach(ingredients) { ingredient in
                             Button {
                                 withAnimation { attempt.toggle(ingredient) }
@@ -280,10 +282,12 @@ struct IngredientPickerView: View {
                                     Image(systemName: attempt.contains(ingredient) ? "checkmark.circle.fill" : "circle")
                                         .foregroundStyle(attempt.contains(ingredient) ? Color.accentColor : Color.secondary)
                                     VStack(alignment: .leading) {
-                                        Text(ingredient.koreanName)
-                                        Text(ingredient.rawValue)
-                                            .font(.body)
-                                            .foregroundStyle(.secondary)
+                                        Text(ingredient.displayName)
+                                        if let original = ingredient.originalName {
+                                            Text(original)
+                                                .font(.body)
+                                                .foregroundStyle(.secondary)
+                                        }
                                     }
                                     Spacer()
                                 }
@@ -302,18 +306,19 @@ struct IngredientPickerView: View {
         Ingredient.allCases.filter { ingredient in
             guard ingredient.category == category else { return false }
             guard !searchText.isEmpty else { return true }
-            return ingredient.koreanName.localizedCaseInsensitiveContains(searchText)
-                || ingredient.rawValue.localizedCaseInsensitiveContains(searchText)
+            return ingredient.matches(searchText)
         }
     }
 
     private func selectedRow(_ ingredient: Ingredient) -> some View {
         HStack {
             VStack(alignment: .leading) {
-                Text(ingredient.koreanName)
-                Text(ingredient.rawValue)
-                    .font(.body)
-                    .foregroundStyle(.secondary)
+                Text(ingredient.displayName)
+                if let original = ingredient.originalName {
+                    Text(original)
+                        .font(.body)
+                        .foregroundStyle(.secondary)
+                }
             }
             Spacer()
             Picker("용량", selection: Binding(
@@ -345,9 +350,11 @@ struct MethodPickerView: View {
                         .foregroundStyle(selection == method ? Color.accentColor : Color.secondary)
                         .padding(.top, 2)
                     VStack(alignment: .leading, spacing: 4) {
-                        Text(method.koreanName).font(.headline)
-                        Text(method.rawValue).font(.body).foregroundStyle(.secondary)
-                        Text(method.detail).font(.body).foregroundStyle(.secondary)
+                        Text(method.displayName).font(.headline)
+                        if let original = method.originalName {
+                            Text(original).font(.body).foregroundStyle(.secondary)
+                        }
+                        Text(method.localizedDetail).font(.body).foregroundStyle(.secondary)
                     }
                     Spacer()
                 }
@@ -371,7 +378,7 @@ struct GarnishPickerView: View {
                 HStack {
                     Image(systemName: selection == garnish ? "checkmark.circle.fill" : "circle")
                         .foregroundStyle(selection == garnish ? Color.accentColor : Color.secondary)
-                    Text(garnish.rawValue)
+                    Text(garnish.displayName)
                     Spacer()
                 }
                 .contentShape(Rectangle())

@@ -50,9 +50,9 @@ enum CupStatus {
 
     var label: String {
         switch self {
-        case .ready: return "합격선"
-        case .retry: return "다시 볼 잔"
-        case .notYet: return "아직 안 만든 잔"
+        case .ready: return String(localized: "합격선")
+        case .retry: return String(localized: "다시 볼 잔")
+        case .notYet: return String(localized: "아직 안 만든 잔")
         }
     }
 }

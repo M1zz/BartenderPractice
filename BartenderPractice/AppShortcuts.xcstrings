@@ -1,58 +1,14 @@
 {
   "sourceLanguage": "ko",
   "strings": {
-    "${applicationName}에서 랜덤 실습": {
-      "localizations": {
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "${applicationName}에서 랜덤 실습"
-          }
-        }
-      }
-    },
-    "${applicationName} 랜덤 실습 시작": {
-      "localizations": {
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "${applicationName} 랜덤 실습 시작"
-          }
-        }
-      }
-    },
-    "${applicationName}에서 모의고사": {
-      "localizations": {
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "${applicationName}에서 모의고사"
-          }
-        }
-      }
-    },
-    "${applicationName} 모의고사 시작": {
-      "localizations": {
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "${applicationName} 모의고사 시작"
-          }
-        }
-      }
-    },
-    "${applicationName}에서 ${cocktail} 레시피 알려줘": {
-      "localizations": {
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "${applicationName}에서 ${cocktail} 레시피 알려줘"
-          }
-        }
-      }
-    },
     "${applicationName} ${cocktail} 레시피": {
       "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${cocktail} recipe in ${applicationName}"
+          }
+        },
         "ko": {
           "stringUnit": {
             "state": "translated",
@@ -61,28 +17,14 @@
         }
       }
     },
-    "${applicationName}에서 레시피 알려줘": {
-      "localizations": {
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "${applicationName}에서 레시피 알려줘"
-          }
-        }
-      }
-    },
-    "${applicationName}에서 ${cocktail} 실습": {
-      "localizations": {
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "${applicationName}에서 ${cocktail} 실습"
-          }
-        }
-      }
-    },
     "${applicationName} ${cocktail} 연습할래": {
       "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Make a ${cocktail} in ${applicationName}"
+          }
+        },
         "ko": {
           "stringUnit": {
             "state": "translated",
@@ -93,6 +35,12 @@
     },
     "${applicationName} 내 연습 어때": {
       "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "How's my practice going in ${applicationName}"
+          }
+        },
         "ko": {
           "stringUnit": {
             "state": "translated",
@@ -101,8 +49,126 @@
         }
       }
     },
+    "${applicationName} 랜덤 실습 시작": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start random practice in ${applicationName}"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${applicationName} 랜덤 실습 시작"
+          }
+        }
+      }
+    },
+    "${applicationName} 모의고사 시작": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start a mock exam in ${applicationName}"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${applicationName} 모의고사 시작"
+          }
+        }
+      }
+    },
+    "${applicationName}에서 ${cocktail} 레시피 알려줘": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Show the ${cocktail} recipe in ${applicationName}"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${applicationName}에서 ${cocktail} 레시피 알려줘"
+          }
+        }
+      }
+    },
+    "${applicationName}에서 ${cocktail} 실습": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Practice ${cocktail} in ${applicationName}"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${applicationName}에서 ${cocktail} 실습"
+          }
+        }
+      }
+    },
+    "${applicationName}에서 랜덤 실습": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Random practice in ${applicationName}"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${applicationName}에서 랜덤 실습"
+          }
+        }
+      }
+    },
+    "${applicationName}에서 레시피 알려줘": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Show a recipe in ${applicationName}"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${applicationName}에서 레시피 알려줘"
+          }
+        }
+      }
+    },
+    "${applicationName}에서 모의고사": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mock exam in ${applicationName}"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${applicationName}에서 모의고사"
+          }
+        }
+      }
+    },
     "${applicationName}에서 연습 기록 알려줘": {
       "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Show my practice stats in ${applicationName}"
+          }
+        },
         "ko": {
           "stringUnit": {
             "state": "translated",

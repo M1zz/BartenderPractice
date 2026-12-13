@@ -55,14 +55,14 @@ struct OnboardingView: View {
                     .accessibilityLabel("2단계 중 1단계")
                 Text("주문이 들어왔어요").font(.largeTitle.bold())
                     .accessibilityAddTraits(.isHeader)
-                Text("**\(Self.sample.name)** 한 잔. 잔 · 조주법 · 가니쉬를 골라 보세요. 재료는 이번만 채워 뒀어요.")
+                Text("**\(Self.sample.displayName)** 한 잔. 잔 · 조주법 · 가니쉬를 골라 보세요. 재료는 이번만 채워 뒀어요.")
                     .foregroundStyle(.secondary)
             }
 
-            question("잔", options: glasses, selected: attempt.glass, label: { $0.koreanName },
+            question("잔", options: glasses, selected: attempt.glass, label: { $0.displayName },
                      icon: { AnyView(GlassIcon(glass: $0, size: 28)) }) { attempt.glass = $0 }
-            question("조주법", options: methods, selected: attempt.method, label: { $0.koreanName }) { attempt.method = $0 }
-            question("가니쉬", options: garnishes, selected: attempt.garnish, label: { $0.rawValue }) { attempt.garnish = $0 }
+            question("조주법", options: methods, selected: attempt.method, label: { $0.displayName }) { attempt.method = $0 }
+            question("가니쉬", options: garnishes, selected: attempt.garnish, label: { $0.displayName }) { attempt.garnish = $0 }
 
             if let result { scoreCard(result) }
         }

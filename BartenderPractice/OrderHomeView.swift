@@ -58,10 +58,10 @@ struct OrderHomeView: View {
         let total = CocktailData.all.count
         let detail: String
         switch (retry > 0, notYet > 0) {
-        case (true, true): detail = "\(retry)잔은 다시 봐야 하고, \(notYet)잔은 아직 안 만들어 봤어요"
-        case (true, false): detail = "\(retry)잔은 다시 봐야 해요"
-        case (false, true): detail = "\(notYet)잔은 아직 안 만들어 봤어요"
-        case (false, false): detail = "최근 두 번 모두 \(ScoreBreakdown.passLine)점 이상이에요"
+        case (true, true): detail = String(localized: "\(retry)잔은 다시 봐야 하고, \(notYet)잔은 아직 안 만들어 봤어요")
+        case (true, false): detail = String(localized: "\(retry)잔은 다시 봐야 해요")
+        case (false, true): detail = String(localized: "\(notYet)잔은 아직 안 만들어 봤어요")
+        case (false, false): detail = String(localized: "최근 두 번 모두 \(ScoreBreakdown.passLine)점 이상이에요")
         }
         return VStack(alignment: .leading, spacing: 4) {
             Text(ready == total ? "\(total)잔 모두 합격선" : "\(ready)잔은 합격선")
@@ -161,7 +161,7 @@ struct CupGrid: View {
                         .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
-                .accessibilityLabel("\(cocktail.name), \(status.label)")
+                .accessibilityLabel("\(cocktail.displayName), \(status.label)")
                 .accessibilityHint("레시피 보기")
             }
         }
@@ -195,7 +195,8 @@ struct CupSheet: View {
         let status = board.status(of: cocktail)
         let scores = board.recent[cocktail.id] ?? []
         guard !scores.isEmpty else { return status.label }
-        return "\(status.label) · 최근 " + scores.map { "\($0)점" }.joined(separator: ", ")
+        let list = scores.map { String(localized: "\($0)점") }.joined(separator: ", ")
+        return String(localized: "\(status.label) · 최근 \(list)")
     }
 
     var body: some View {
@@ -230,8 +231,10 @@ struct TicketRecipe: View {
                 .font(.barMono)
                 .foregroundStyle(BarPalette.sub)
             HStack(alignment: .firstTextBaseline, spacing: 8) {
-                Text(cocktail.name).font(.title.weight(.heavy))
-                Text(cocktail.englishName).font(.body).foregroundStyle(BarPalette.sub)
+                Text(cocktail.displayName).font(.title.weight(.heavy))
+                if let original = cocktail.originalName {
+                    Text(original).font(.body).foregroundStyle(BarPalette.sub)
+                }
             }
             .padding(.top, 2)
             .padding(.bottom, 12)
@@ -240,7 +243,7 @@ struct TicketRecipe: View {
                 HStack(spacing: 10) {
                     GlassIcon(glass: cocktail.glass, size: 32, lineWidth: 1.5)
                         .accessibilityHidden(true)
-                    Text(cocktail.glass.koreanName)
+                    Text(cocktail.glass.displayName)
                 }
             }
             row("재료") {
@@ -248,8 +251,10 @@ struct TicketRecipe: View {
                     ForEach(Array(cocktail.items.enumerated()), id: \.offset) { _, item in
                         HStack(alignment: .firstTextBaseline) {
                             VStack(alignment: .leading, spacing: 0) {
-                                Text(item.ingredient.koreanName)
-                                Text(item.ingredient.rawValue).foregroundStyle(BarPalette.sub)
+                                Text(item.ingredient.displayName)
+                                if let original = item.ingredient.originalName {
+                                    Text(original).foregroundStyle(BarPalette.sub)
+                                }
                             }
                             Spacer(minLength: 8)
                             VStack(alignment: .trailing, spacing: 0) {
@@ -262,9 +267,9 @@ struct TicketRecipe: View {
                     }
                 }
             }
-            row("조주법") { Text(cocktail.method.koreanName) }
-            row("가니쉬") { Text(cocktail.garnish.rawValue) }
-            if let tip = cocktail.tip {
+            row("조주법") { Text(cocktail.method.displayName) }
+            row("가니쉬") { Text(cocktail.garnish.displayName) }
+            if let tip = cocktail.localizedTip {
                 row("팁") { Text(tip) }
             }
         }
@@ -273,7 +278,7 @@ struct TicketRecipe: View {
         .frame(maxWidth: .infinity, alignment: .leading)
     }
 
-    private func row<Content: View>(_ title: String, @ViewBuilder content: () -> Content) -> some View {
+    private func row<Content: View>(_ title: LocalizedStringKey, @ViewBuilder content: () -> Content) -> some View {
         VStack(alignment: .leading, spacing: 0) {
             Rectangle().fill(BarPalette.line).frame(height: 1)
             Group {
@@ -310,9 +315,9 @@ struct OrderHistoryView: View {
                 Text("아직 기록이 없어요").foregroundStyle(BarPalette.sub)
             } else {
                 Section {
-                    LabeledContent("평균", value: "\(history.averageScore ?? 0)점")
+                    LabeledContent("평균", value: String(localized: "\(history.averageScore ?? 0)점"))
                     LabeledContent("합격률", value: "\(history.passRate ?? 0)%")
-                    LabeledContent("연습 횟수", value: "\(history.records.count)회")
+                    LabeledContent("연습 횟수", value: String(localized: "\(history.records.count)회"))
                 }
                 Section("최근 연습") {
                     ForEach(history.records.prefix(30)) { record in
@@ -320,7 +325,7 @@ struct OrderHistoryView: View {
                             HStack(spacing: 10) {
                                 BarMark(isCorrect: record.score.isPassed)
                                 VStack(alignment: .leading, spacing: 2) {
-                                    Text(record.mode == .exam ? "\(cocktail.name) · 모의고사" : cocktail.name)
+                                    Text(record.mode == .exam ? String(localized: "\(cocktail.displayName) · 모의고사") : cocktail.displayName)
                                     Text(record.date, format: .dateTime.month().day().hour().minute())
                                         .foregroundStyle(BarPalette.sub)
                                 }

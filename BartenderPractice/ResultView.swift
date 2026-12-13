@@ -19,16 +19,16 @@ struct ResultView: View {
             Section("항목별 채점") {
                 CompareRow(title: "잔",
                            points: result.breakdown.glass, max: ScoreBreakdown.glassMax,
-                           chosen: attempt.glass?.koreanName ?? "—",
-                           expected: cocktail.glass.koreanName)
+                           chosen: attempt.glass?.displayName ?? "—",
+                           expected: cocktail.glass.displayName)
                 CompareRow(title: "조주법",
                            points: result.breakdown.method, max: ScoreBreakdown.methodMax,
-                           chosen: attempt.method?.koreanName ?? "—",
-                           expected: cocktail.method.koreanName)
+                           chosen: attempt.method?.displayName ?? "—",
+                           expected: cocktail.method.displayName)
                 CompareRow(title: "가니쉬",
                            points: result.breakdown.garnish, max: ScoreBreakdown.garnishMax,
-                           chosen: attempt.garnish?.rawValue ?? "—",
-                           expected: cocktail.garnish.rawValue)
+                           chosen: attempt.garnish?.displayName ?? "—",
+                           expected: cocktail.garnish.displayName)
             }
 
             Section {
@@ -46,7 +46,7 @@ struct ResultView: View {
                     .font(.body)
             }
 
-            if let tip = cocktail.tip {
+            if let tip = cocktail.localizedTip {
                 Section("팁") {
                     Label(tip, systemImage: "lightbulb")
                 }
@@ -106,7 +106,7 @@ struct ScoreHeader: View {
 }
 
 struct CompareRow: View {
-    let title: String
+    let title: LocalizedStringKey
     let points: Int
     let max: Int
     let chosen: String
@@ -157,11 +157,11 @@ struct IngredientCheckRow: View {
         case .correct:
             return check.expected?.rawValue ?? ""
         case .wrongAmount:
-            return "선택 \(check.chosen?.rawValue ?? "") → 정답 \(check.expected?.rawValue ?? "")"
+            return String(localized: "선택 \(check.chosen?.rawValue ?? "") → 정답 \(check.expected?.rawValue ?? "")")
         case .missing:
-            return "빠짐 (정답 \(check.expected?.rawValue ?? ""))"
+            return String(localized: "빠짐 (정답 \(check.expected?.rawValue ?? ""))")
         case .extra:
-            return "레시피에 없는 재료 (−5점)"
+            return String(localized: "레시피에 없는 재료 (−5점)")
         }
     }
 
@@ -171,7 +171,7 @@ struct IngredientCheckRow: View {
                 .foregroundStyle(icon.color)
                 .padding(.top, 2)
             VStack(alignment: .leading, spacing: 2) {
-                Text(check.ingredient.koreanName)
+                Text(check.ingredient.displayName)
                 Text(detail)
                     .font(.body)
                     .foregroundStyle(.secondary)

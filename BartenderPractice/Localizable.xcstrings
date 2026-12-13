@@ -1,42 +1,3124 @@
 {
   "sourceLanguage": "ko",
   "strings": {
-    "랜덤 실습": {
+    "": {
+      "shouldTranslate": false
+    },
+    " / %lld": {
       "localizations": {
-        "ko": {
+        "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "랜덤 실습"
+            "value": " / %lld"
           }
         }
       }
     },
-    "모의고사": {
+    "%@": {
       "localizations": {
-        "ko": {
+        "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "모의고사"
+            "value": "%@"
+          }
+        }
+      }
+    },
+    "%@ · 모의고사": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ · Mock exam"
+          }
+        }
+      }
+    },
+    "%@ · 최근 %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ · Recent: %@"
+          }
+        }
+      }
+    },
+    "%@ 베이스": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ base"
+          }
+        }
+      }
+    },
+    "%@ 빼기": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remove %@"
+          }
+        }
+      }
+    },
+    "%@ 용량": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Amount of %@"
+          }
+        }
+      }
+    },
+    "%@, %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@, %@"
+          }
+        }
+      }
+    },
+    "%@, %lld점, %@, 합격선 %lld점": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@, %lld points, %@, pass mark %lld"
+          }
+        }
+      }
+    },
+    "%@: %@ · %@. %@. 가니쉬 %@.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@: %@ · %@. %@. Garnish: %@."
+          }
+        }
+      }
+    },
+    "%@: %@ 로 골랐어요 → 정답 %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@: you picked %@ → answer %@"
+          }
+        }
+      }
+    },
+    "%@: 레시피에 없는 재료 (−5점)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@: not in the recipe (−5 pts)"
+          }
+        }
+      }
+    },
+    "%@: 빠졌어요 → 정답 %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@: missing → answer %@"
+          }
+        }
+      }
+    },
+    "%lld": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld"
+          }
+        }
+      }
+    },
+    "%lld / %lld잔": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Drink %lld of %lld"
+          }
+        }
+      }
+    },
+    "%lld / %lld점": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld / %lld"
+          }
+        }
+      }
+    },
+    "%lld/%lld  %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld/%lld  %@"
+          }
+        }
+      }
+    },
+    "%lld번 연습했고 평균 %lld점, 합격률 %lld%%예요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Attempts so far: %lld. Your average is %lld points and your pass rate is %lld%%."
+          }
+        }
+      }
+    },
+    "%lld번 연습했고 평균 %lld점, 합격률 %lld%%예요. 가장 약한 건 %@(%lld점)이에요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Attempts so far: %lld. Your average is %lld points and your pass rate is %lld%%. Your weakest drink is %@ at %lld points."
+          }
+        }
+      }
+    },
+    "%lld잔 모두 합격선": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All %lld exam-ready"
+          }
+        }
+      }
+    },
+    "%lld잔은 다시 봐야 하고, %lld잔은 아직 안 만들어 봤어요": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld to redo, %lld not tried yet"
+          }
+        }
+      }
+    },
+    "%lld잔은 다시 봐야 해요": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld drink needs another go"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld drinks need another go"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld잔은 아직 안 만들어 봤어요": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld drink not tried yet"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld drinks not tried yet"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld잔은 합격선": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld exam-ready"
+          }
+        }
+      }
+    },
+    "%lld점": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld pts"
+          }
+        }
+      }
+    },
+    "%lld종": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld cocktail"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld cocktails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld회": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld"
+          }
+        }
+      }
+    },
+    "**%@** 한 잔. 잔 · 조주법 · 가니쉬를 골라 보세요. 재료는 이번만 채워 뒀어요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "One **%@**, please. Pick the glass, method and garnish. We've added the ingredients for you this time."
+          }
+        }
+      }
+    },
+    "/ 100": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "/ 100"
+          }
+        }
+      }
+    },
+    "1/2": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1/2"
+          }
+        }
+      }
+    },
+    "2/2": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "2/2"
+          }
+        }
+      }
+    },
+    "2025년 NCS 신기준 조주기능사 실기 표준 레시피를 기준으로 합니다. 시험 전 반드시 한국산업인력공단 공개문제의 최신 레시피를 확인하세요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recipes follow the 2025 NCS standard for Korea's Craftsman Bartender practical exam. Before your exam, always check the latest recipes published by HRD Korea."
+          }
+        }
+      }
+    },
+    "2단계 중 1단계": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Step 1 of 2"
+          }
+        }
+      }
+    },
+    "2단계 중 2단계": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Step 2 of 2"
+          }
+        }
+      }
+    },
+    "3잔 평균 점수입니다. 실제 시험은 감독위원이 위생·동작·완성도까지 함께 평가합니다.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This is your average across three drinks. In the real exam, examiners also judge hygiene, technique and presentation."
+          }
+        }
+      }
+    },
+    "40종 중 유일하게 리밍(프로스팅) 기법을 쓰는 칵테일.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The only one of the 40 that uses a rimmed (frosted) glass."
+          }
+        }
+      }
+    },
+    "40종 중 한 잔을 무작위로 주문받습니다": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Get a random order from the 40 cocktails"
+          }
+        }
+      }
+    },
+    "A Slice of Apple (사과 슬라이스)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple Slice"
+          }
+        }
+      }
+    },
+    "A Slice of Lemon & Cherry (레몬 슬라이스 + 체리)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lemon Slice & Cherry"
+          }
+        }
+      }
+    },
+    "A Slice of Lemon (레몬 슬라이스)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lemon Slice"
+          }
+        }
+      }
+    },
+    "A Slice of Lime or Lemon (라임/레몬 슬라이스)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lime or Lemon Slice"
+          }
+        }
+      }
+    },
+    "A Slice of Orange & Cherry (오렌지 슬라이스 + 체리)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Orange Slice & Cherry"
+          }
+        }
+      }
+    },
+    "A Slice of Orange (오렌지 슬라이스)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Orange Slice"
+          }
+        }
+      }
+    },
+    "A Wedge of Fresh Lemon (레몬 웨지)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fresh Lemon Wedge"
+          }
+        }
+      }
+    },
+    "A Wedge of Lime or Lemon (라임/레몬 웨지)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lime or Lemon Wedge"
+          }
+        }
+      }
+    },
+    "A Wedge of Pineapple & Cherry (파인애플 웨지 + 체리)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pineapple Wedge & Cherry"
+          }
+        }
+      }
+    },
+    "A Wedge of Pineapple(Orange) & Cherry (파인애플(오렌지) 웨지 + 체리)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pineapple (or Orange) Wedge & Cherry"
+          }
+        }
+      }
+    },
+    "Celery Stick (셀러리)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Celery Stick"
+          }
+        }
+      }
+    },
+    "Cherry (체리)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cherry"
+          }
+        }
+      }
+    },
+    "Glass": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Glass"
+          }
+        }
+      }
+    },
+    "Green Olive (그린 올리브)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Green Olive"
+          }
+        }
+      }
+    },
+    "Method": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Method"
+          }
+        }
+      }
+    },
+    "Mint Sprig (민트 잎)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mint Sprig"
+          }
+        }
+      }
+    },
+    "Nutmeg Powder (넛맥 파우더)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nutmeg Powder"
+          }
+        }
+      }
+    },
+    "Rimming with Salt (소금 리밍)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salt Rim"
+          }
+        }
+      }
+    },
+    "Rimming with Sugar (설탕 리밍)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sugar Rim"
+          }
+        }
+      }
+    },
+    "Twist of Lemon Peel (레몬 필 트위스트)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lemon Peel Twist"
+          }
+        }
+      }
+    },
+    "Twist of Lime or Lemon Peel (라임/레몬 필 트위스트)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lime or Lemon Peel Twist"
+          }
+        }
+      }
+    },
+    "Twist of Orange Peel (오렌지 필 트위스트)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Orange Peel Twist"
+          }
+        }
+      }
+    },
+    "가니쉬": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Garnish"
+          }
+        }
+      }
+    },
+    "가니쉬 · 하나를 고르세요": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Garnish · pick one"
+          }
+        }
+      }
+    },
+    "가니쉬 고르기": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pick a garnish"
+          }
+        }
+      }
+    },
+    "가니쉬 없음": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No garnish"
+          }
+        }
+      }
+    },
+    "가니쉬: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Garnish: %@"
+          }
+        }
+      }
+    },
+    "각설탕": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sugar Cube"
+          }
+        }
+      }
+    },
+    "갈리아노": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Galliano"
+          }
+        }
+      }
+    },
+    "감홍로": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gamhongro"
+          }
+        }
+      }
+    },
+    "같은 칵테일 다시 하기": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Try this cocktail again"
+          }
+        }
+      }
+    },
+    "건너뛰기": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skip"
+          }
+        }
+      }
+    },
+    "검색어 지우기": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clear search"
+          }
+        }
+      }
+    },
+    "고르는 중": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choosing"
+          }
+        }
+      }
+    },
+    "고르지 않음": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not picked"
+          }
+        }
+      }
+    },
+    "고른 칵테일 실습을 바로 엽니다.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opens practice for the cocktail you choose."
+          }
+        }
+      }
+    },
+    "그 칵테일을 찾지 못했어요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't find that cocktail."
+          }
+        }
+      }
+    },
+    "그랑 마니에": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grand Marnier"
+          }
+        }
+      }
+    },
+    "그레나딘 → 크렘 드 민트(그린) → 브랜디 순서로 띄운다.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Layer in this order: grenadine → crème de menthe (green) → brandy."
+          }
+        }
+      }
+    },
+    "그레나딘 시럽": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grenadine Syrup"
+          }
+        }
+      }
+    },
+    "그만하기": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quit"
+          }
+        }
+      }
+    },
+    "글라스에 빌드한 뒤 마지막 재료를 위에 띄운다.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Build in the glass, then float the last ingredient on top."
+          }
+        }
+      }
+    },
+    "글라스에 얼음을 넣고 재료를 직접 부어 바 스푼으로 가볍게 젓는다.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pour the ingredients straight into an iced glass and give a gentle stir with a bar spoon."
+          }
+        }
+      }
+    },
+    "금산 인삼주": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geumsan Insamju (Ginseng Liquor)"
+          }
+        }
+      }
+    },
+    "기록 초기화": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reset History"
+          }
+        }
+      }
+    },
+    "기주 (스피릿)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Base Spirits"
+          }
+        }
+      }
+    },
+    "기주·주스·설탕은 셰이크, 탄산수는 글라스에서 빌드로 채운다.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shake the base, juice and sugar, then top with soda water in the glass."
+          }
+        }
+      }
+    },
+    "깔루아 → 베일리스 → 그랑 마니에 순서로 띄운다.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Layer in this order: Kahlúa → Baileys → Grand Marnier."
+          }
+        }
+      }
+    },
+    "나가기": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exit"
+          }
+        }
+      }
+    },
+    "나의 기록": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "My Progress"
+          }
+        }
+      }
+    },
+    "나중에": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Later"
+          }
+        }
+      }
+    },
+    "남은 시간 %lld분 %lld초": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld min %lld sec left"
+          }
+        }
+      }
+    },
+    "내 연습 기록": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "My Practice Stats"
+          }
+        }
+      }
+    },
+    "네그로니의 진을 버번으로 바꾼 구성. 글라스는 올드 패션드, 기법은 스터.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A Negroni with bourbon in place of gin. Old Fashioned glass, stirred."
+          }
+        }
+      }
+    },
+    "다시 볼 잔": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Needs another go"
+          }
+        }
+      }
+    },
+    "다음": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Next"
+          }
+        }
+      }
+    },
+    "다음 주문": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Next Order"
+          }
+        }
+      }
+    },
+    "다이키리와 거의 같지만 설탕 대신 그레나딘, 럼은 '바카디' 브랜드 지정.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Almost a Daiquiri, but with grenadine instead of sugar, and the rum must be Bacardi."
+          }
+        }
+      }
+    },
+    "다크 럼": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dark Rum"
+          }
+        }
+      }
+    },
+    "닫기": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Close"
+          }
+        }
+      }
+    },
+    "데킬라": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tequila"
+          }
+        }
+      }
+    },
+    "드라이 베르무트": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dry Vermouth"
+          }
+        }
+      }
+    },
+    "드라이 진": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dry Gin"
+          }
+        }
+      }
+    },
+    "드람뷔": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Drambuie"
+          }
+        }
+      }
+    },
+    "라이트 럼 (화이트 럼)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Light Rum (White Rum)"
+          }
+        }
+      }
+    },
+    "라임 주스": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lime Juice"
+          }
+        }
+      }
+    },
+    "라즈베리 시럽": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Raspberry Syrup"
+          }
+        }
+      }
+    },
+    "랜덤 실습": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Random Practice"
           }
         }
       }
     },
     "랜덤 실습 시작": {
       "localizations": {
-        "ko": {
+        "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "랜덤 실습 시작"
+            "value": "Start Random Practice"
+          }
+        }
+      }
+    },
+    "럼": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rum"
+          }
+        }
+      }
+    },
+    "레몬 주스": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lemon Juice"
+          }
+        }
+      }
+    },
+    "레시피 40": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "40 Recipes"
+          }
+        }
+      }
+    },
+    "레시피 보기": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shows the recipe"
+          }
+        }
+      }
+    },
+    "레시피 암기 카드": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recipe flashcards"
+          }
+        }
+      }
+    },
+    "레시피 힌트": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recipe hint"
+          }
+        }
+      }
+    },
+    "레시피를 보고 원하는 칵테일로 연습": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Check a recipe and practice the one you want"
+          }
+        }
+      }
+    },
+    "레시피에 없는 재료 (−5점)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not in the recipe (−5 pts)"
+          }
+        }
+      }
+    },
+    "리큐르": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Liqueur"
+          }
+        }
+      }
+    },
+    "맞음": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Correct"
+          }
+        }
+      }
+    },
+    "멜론 리큐르 (미도리)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Melon Liqueur (Midori)"
+          }
+        }
+      }
+    },
+    "모두 맞음": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All correct"
+          }
+        }
+      }
+    },
+    "모든 연습 기록을 삭제할까요?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete all practice history?"
+          }
+        }
+      }
+    },
+    "모의고사": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mock Exam"
+          }
+        }
+      }
+    },
+    "모의고사 · 3잔 7분": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mock exam · 3 drinks, 7 min"
+          }
+        }
+      }
+    },
+    "모의고사 보기": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Take a Mock Exam"
           }
         }
       }
     },
     "모의고사 시작": {
       "localizations": {
-        "ko": {
+        "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "모의고사 시작"
+            "value": "Start Mock Exam"
+          }
+        }
+      }
+    },
+    "목록으로 보기": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "View as list"
+          }
+        }
+      }
+    },
+    "무알코올": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Non-alcoholic"
+          }
+        }
+      }
+    },
+    "미완성": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unfinished"
+          }
+        }
+      }
+    },
+    "미완성 — 0점": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unfinished — 0 pts"
+          }
+        }
+      }
+    },
+    "믹싱 글라스에 얼음과 재료를 넣고 바 스푼으로 저은 뒤 스트레이너로 걸러 따른다.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stir the ingredients with ice in a mixing glass, then strain into the glass."
+          }
+        }
+      }
+    },
+    "바나나 리큐르": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Banana Liqueur"
+          }
+        }
+      }
+    },
+    "바카디 화이트 럼": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bacardi White Rum"
+          }
+        }
+      }
+    },
+    "버번 위스키": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bourbon Whiskey"
+          }
+        }
+      }
+    },
+    "베네딕틴 D.O.M": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bénédictine D.O.M."
+          }
+        }
+      }
+    },
+    "베일리스": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Baileys Irish Cream"
+          }
+        }
+      }
+    },
+    "보강이 필요한 칵테일": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cocktails to Work On"
+          }
+        }
+      }
+    },
+    "보드카": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vodka"
+          }
+        }
+      }
+    },
+    "불합격": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fail"
+          }
+        }
+      }
+    },
+    "브랜디": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Brandy"
+          }
+        }
+      }
+    },
+    "블렌더에 크러시드 아이스와 재료를 넣고 갈아 따른다.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Blend the ingredients with crushed ice, then pour."
+          }
+        }
+      }
+    },
+    "블렌드 (갈기)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Blend"
+          }
+        }
+      }
+    },
+    "블루 큐라소": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Blue Curaçao"
+          }
+        }
+      }
+    },
+    "비어 있음": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Empty"
+          }
+        }
+      }
+    },
+    "비중 차이를 이용해 바 스푼 뒷면으로 재료를 층층이 띄운다.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Layer the ingredients over the back of a bar spoon, using their different densities."
+          }
+        }
+      }
+    },
+    "빌드 (직접 넣기)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Build"
+          }
+        }
+      }
+    },
+    "빌드 + 플로트": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Build + Float"
+          }
+        }
+      }
+    },
+    "빠짐 (정답 %@)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Missing (answer %@)"
+          }
+        }
+      }
+    },
+    "사워 글라스": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sour Glass"
+          }
+        }
+      }
+    },
+    "삭제": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete"
+          }
+        }
+      }
+    },
+    "새 모의고사": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New Mock Exam"
+          }
+        }
+      }
+    },
+    "생레몬 착즙": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fresh Squeezed Lemon"
+          }
+        }
+      }
+    },
+    "샴페인 글라스 (소서)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Champagne Saucer"
+          }
+        }
+      }
+    },
+    "샴페인 글라스 (플루트)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Champagne Flute"
+          }
+        }
+      }
+    },
+    "선운산 복분자주": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seonunsan Bokbunja (Black Raspberry Wine)"
+          }
+        }
+      }
+    },
+    "선택 %@ → 정답 %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Picked %@ → answer %@"
+          }
+        }
+      }
+    },
+    "선택: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your pick: %@"
+          }
+        }
+      }
+    },
+    "선택한 재료 (%lld)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Selected (%lld)"
+          }
+        }
+      }
+    },
+    "설정": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Settings"
+          }
+        }
+      }
+    },
+    "설탕 (파우더)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Powdered Sugar"
+          }
+        }
+      }
+    },
+    "설탕·비터스·소다수를 먼저 넣고 녹인 뒤 얼음과 버번을 넣는다.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dissolve the sugar, bitters and soda water first, then add ice and bourbon."
+          }
+        }
+      }
+    },
+    "셰리 글라스 (2oz)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sherry Glass (2 oz)"
+          }
+        }
+      }
+    },
+    "셰이커에 얼음과 재료를 넣고 흔든 뒤 스트레이너로 걸러 따른다.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shake the ingredients with ice in a shaker, then strain into the glass."
+          }
+        }
+      }
+    },
+    "셰이크 (흔들기)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shake"
+          }
+        }
+      }
+    },
+    "셰이크 + 빌드": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shake + Build"
+          }
+        }
+      }
+    },
+    "소다수 (탄산수)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Soda Water"
+          }
+        }
+      }
+    },
+    "소요시간 %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Time taken %@"
+          }
+        }
+      }
+    },
+    "술·재료 고르기": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pick spirits & ingredients"
+          }
+        }
+      }
+    },
+    "스위트 & 사워 믹스": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sweet & Sour Mix"
+          }
+        }
+      }
+    },
+    "스위트 베르무트": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sweet Vermouth"
+          }
+        }
+      }
+    },
+    "스카치 위스키": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scotch Whisky"
+          }
+        }
+      }
+    },
+    "스터 (휘젓기)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stir"
+          }
+        }
+      }
+    },
+    "스템드 리큐르 글라스": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stemmed Liqueur Glass"
+          }
+        }
+      }
+    },
+    "스프라이트": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sprite"
+          }
+        }
+      }
+    },
+    "슬로 진": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sloe Gin"
+          }
+        }
+      }
+    },
+    "시럽 · 설탕 · 기타": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Syrups · Sugar · Other"
+          }
+        }
+      }
+    },
+    "시험 칵테일의 잔 · 기법 · 재료 · 가니쉬를 알려 줍니다. 앱을 열지 않아도 돼요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tells you the glass, method, ingredients and garnish for an exam cocktail, without opening the app."
+          }
+        }
+      }
+    },
+    "실습": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Practice"
+          }
+        }
+      }
+    },
+    "실습에서는 40종 중 한 잔을 받아 재료와 용량까지 직접 골라요. 점수는 기록에 남고, 자주 틀리는 칵테일을 홈에서 알려 드려요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In practice, you get one of the 40 cocktails and pick everything yourself, down to the amounts. Your scores are saved, and the home screen shows the cocktails you miss most."
+          }
+        }
+      }
+    },
+    "실제 시험처럼 3잔 · 7분": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "3 drinks in 7 minutes, like the real exam"
+          }
+        }
+      }
+    },
+    "아이리시 위스키": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Irish Whiskey"
+          }
+        }
+      }
+    },
+    "아직 기록이 없어요": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No history yet"
+          }
+        }
+      }
+    },
+    "아직 안 만든 잔": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not tried yet"
+          }
+        }
+      }
+    },
+    "아직 연습 기록이 없어요. 랜덤 실습부터 해 보세요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You haven't practiced yet. Try random practice first."
+          }
+        }
+      }
+    },
+    "안동 소주": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Andong Soju"
+          }
+        }
+      }
+    },
+    "앙고스투라 비터스": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Angostura Bitters"
+          }
+        }
+      }
+    },
+    "애프리콧 브랜디": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apricot Brandy"
+          }
+        }
+      }
+    },
+    "애플 브랜디": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple Brandy"
+          }
+        }
+      }
+    },
+    "애플 사워 (애플 퍼커)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sour Apple Liqueur (Apple Pucker)"
+          }
+        }
+      }
+    },
+    "어떤 칵테일을 실습할까요?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Which cocktail do you want to practice?"
+          }
+        }
+      }
+    },
+    "어떤 칵테일이요?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Which cocktail?"
+          }
+        }
+      }
+    },
+    "연습 기록": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Practice History"
+          }
+        }
+      }
+    },
+    "연습 기록과 점수": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Practice history and scores"
+          }
+        }
+      }
+    },
+    "연습 횟수": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Attempts"
+          }
+        }
+      }
+    },
+    "연습 횟수 · 평균 점수 · 합격률과 가장 약한 칵테일을 알려 주고, 약한 칵테일을 돌려줍니다.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tells you your attempts, average score, pass rate and weakest cocktail, and returns your weakest cocktails."
+          }
+        }
+      }
+    },
+    "오렌지 주스": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Orange Juice"
+          }
+        }
+      }
+    },
+    "올드 패션드 글라스": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Old Fashioned Glass"
+          }
+        }
+      }
+    },
+    "와인": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wine"
+          }
+        }
+      }
+    },
+    "와인 · 베르무트 · 비터": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wine · Vermouth · Bitters"
+          }
+        }
+      }
+    },
+    "완료": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Done"
+          }
+        }
+      }
+    },
+    "용량": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Amount"
+          }
+        }
+      }
+    },
+    "우유": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Light Milk"
+          }
+        }
+      }
+    },
+    "위스키": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Whiskey"
+          }
+        }
+      }
+    },
+    "이 단계로 돌아가 고치기": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Go back to this step to change it"
+          }
+        }
+      }
+    },
+    "이 잔 다시": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Redo This Drink"
+          }
+        }
+      }
+    },
+    "이 잔 만들기": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Make This Drink"
+          }
+        }
+      }
+    },
+    "이 칵테일로 실습하기": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Practice This Cocktail"
+          }
+        }
+      }
+    },
+    "이전": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Back"
+          }
+        }
+      }
+    },
+    "이제 진짜 연습이에요": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Now for real practice"
+          }
+        }
+      }
+    },
+    "자몽 주스": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grapefruit Juice"
+          }
+        }
+      }
+    },
+    "자주 틀리는 잔만 모아 집중해서 연습해요.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Focus on the drinks you get wrong most often."
+          }
+        }
+      }
+    },
+    "잔": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Glass"
+          }
+        }
+      }
+    },
+    "잔 · 조주법": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Glass · Method"
+          }
+        }
+      }
+    },
+    "잔 · 하나를 고르세요": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Glass · pick one"
+          }
+        }
+      }
+    },
+    "잔 → 술·재료 → 조주법 → 가니쉬 순서로 고르면 채점합니다.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pick the glass, then spirits and ingredients, then the method and garnish, and you'll get a score."
+          }
+        }
+      }
+    },
+    "잔 고르기": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pick a glass"
+          }
+        }
+      }
+    },
+    "재료": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ingredients"
+          }
+        }
+      }
+    },
+    "재료 1개당 이름 50% + 용량 50%. 레시피에 없는 재료는 1개당 5점 감점.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Each ingredient is 50% name and 50% amount. Each ingredient not in the recipe costs 5 points."
+          }
+        }
+      }
+    },
+    "재료 · 넣을 것을 모두 고르세요": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ingredients · pick everything that goes in"
+          }
+        }
+      }
+    },
+    "재료 검색": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Search ingredients"
+          }
+        }
+      }
+    },
+    "재료 다 골랐어요": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Done with Ingredients"
+          }
+        }
+      }
+    },
+    "전체": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All"
+          }
+        }
+      }
+    },
+    "전통주": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Korean Spirits"
+          }
+        }
+      }
+    },
+    "정답: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Answer: %@"
+          }
+        }
+      }
+    },
+    "제한시간 7분 초과 — 미완성 칵테일은 0점 처리": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Over the 7-minute limit — unfinished drinks score 0"
+          }
+        }
+      }
+    },
+    "제한시간 7분 초과. 미완성 칵테일은 0점 처리": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Over the 7-minute limit. Unfinished drinks score 0."
+          }
+        }
+      }
+    },
+    "조주법": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Method"
+          }
+        }
+      }
+    },
+    "조주법 · 하나를 고르세요": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Method · pick one"
+          }
+        }
+      }
+    },
+    "조주법 고르기": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pick a method"
+          }
+        }
+      }
+    },
+    "주문": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Order"
+          }
+        }
+      }
+    },
+    "주문 받기": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Take an Order"
+          }
+        }
+      }
+    },
+    "주문이 들어왔어요": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You've got an order"
+          }
+        }
+      }
+    },
+    "주스 · 믹서": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Juices · Mixers"
+          }
+        }
+      }
+    },
+    "지원": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Support"
+          }
+        }
+      }
+    },
+    "진": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gin"
+          }
+        }
+      }
+    },
+    "진도 홍주": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jindo Hongju"
+          }
+        }
+      }
+    },
+    "진저 에일": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ginger Ale"
+          }
+        }
+      }
+    },
+    "채점 결과": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Score"
+          }
+        }
+      }
+    },
+    "채점표 · %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Score sheet · %@"
+          }
+        }
+      }
+    },
+    "채점표 · 모의고사": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Score sheet · Mock exam"
+          }
+        }
+      }
+    },
+    "채점표 보기": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "View score sheet"
+          }
+        }
+      }
+    },
+    "채점하기": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Score It"
+          }
+        }
+      }
+    },
+    "처음 열 때 한 잔 맛보기": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A taster drink on first launch"
+          }
+        }
+      }
+    },
+    "처음 열면 드라이 마티니 한 잔을 골라 바로 채점받아 봐요.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "When you first open the app, build a Dry Martini and get scored right away."
+          }
+        }
+      }
+    },
+    "처음으로": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Home"
+          }
+        }
+      }
+    },
+    "청포도 주스": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "White Grape Juice"
+          }
+        }
+      }
+    },
+    "체리 브랜디": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cherry Brandy"
+          }
+        }
+      }
+    },
+    "최근 두 번 모두 %lld점 이상이에요": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your last two scores on every drink were %lld or higher"
+          }
+        }
+      }
+    },
+    "최근 연습": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recent Practice"
+          }
+        }
+      }
+    },
+    "취소": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancel"
+          }
+        }
+      }
+    },
+    "카드를 넘기며 재료와 용량을 빠르게 외워요.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Flip through cards to learn ingredients and amounts fast."
+          }
+        }
+      }
+    },
+    "칵테일": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cocktail"
+          }
+        }
+      }
+    },
+    "칵테일 골라서 실습": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose a Cocktail"
+          }
+        }
+      }
+    },
+    "칵테일 글라스 (마티니)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cocktail Glass (Martini)"
+          }
+        }
+      }
+    },
+    "칵테일 또는 재료 검색": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Search cocktails or ingredients"
+          }
+        }
+      }
+    },
+    "칵테일 레시피": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cocktail Recipe"
+          }
+        }
+      }
+    },
+    "칵테일 레시피 열기": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open Cocktail Recipe"
+          }
+        }
+      }
+    },
+    "칵테일 실습": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Practice a Cocktail"
+          }
+        }
+      }
+    },
+    "캄파리": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Campari"
+          }
+        }
+      }
+    },
+    "커피 리큐르 (깔루아)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Coffee Liqueur (Kahlúa)"
+          }
+        }
+      }
+    },
+    "코코넛 럼 (말리부)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Coconut Rum (Malibu)"
+          }
+        }
+      }
+    },
+    "콜라": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cola"
+          }
+        }
+      }
+    },
+    "콜린스 글라스": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Collins Glass"
+          }
+        }
+      }
+    },
+    "크랜베리 주스": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cranberry Juice"
+          }
+        }
+      }
+    },
+    "크렘 드 민트 (그린)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Crème de Menthe (Green)"
+          }
+        }
+      }
+    },
+    "크렘 드 민트 (화이트)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Crème de Menthe (White)"
+          }
+        }
+      }
+    },
+    "크렘 드 카시스": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Crème de Cassis"
+          }
+        }
+      }
+    },
+    "크렘 드 카카오 (브라운)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Crème de Cacao (Brown)"
+          }
+        }
+      }
+    },
+    "크렘 드 카카오 (화이트)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Crème de Cacao (White)"
+          }
+        }
+      }
+    },
+    "토닉 워터": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tonic Water"
+          }
+        }
+      }
+    },
+    "토마토 주스": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tomato Juice"
+          }
+        }
+      }
+    },
+    "트리플 섹 (쿠앵트로)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Triple Sec (Cointreau)"
+          }
+        }
+      }
+    },
+    "틀린 곳: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Missed: %@"
+          }
+        }
+      }
+    },
+    "틀린 칵테일만 다시 풀기": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Retry only the cocktails you missed"
+          }
+        }
+      }
+    },
+    "틀림": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wrong"
+          }
+        }
+      }
+    },
+    "팁": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tip"
+          }
+        }
+      }
+    },
+    "팁 · %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tip · %@"
+          }
+        }
+      }
+    },
+    "팁: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tip: %@"
+          }
+        }
+      }
+    },
+    "파인애플 주스": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pineapple Juice"
+          }
+        }
+      }
+    },
+    "평균": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Average"
+          }
+        }
+      }
+    },
+    "평균 %lld점": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avg %lld"
+          }
+        }
+      }
+    },
+    "표준 레시피 40종 보기": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Browse the 40 Standard Recipes"
+          }
+        }
+      }
+    },
+    "푸티드 필스너 글라스": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Footed Pilsner Glass"
+          }
+        }
+      }
+    },
+    "플로트 (띄우기)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Float"
+          }
+        }
+      }
+    },
+    "피냐 콜라다 믹스": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Piña Colada Mix"
+          }
+        }
+      }
+    },
+    "피치 리큐르": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Peach Liqueur"
+          }
+        }
+      }
+    },
+    "하이볼 글라스": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Highball Glass"
+          }
+        }
+      }
+    },
+    "합격": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pass"
+          }
+        }
+      }
+    },
+    "합격률": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pass rate"
+          }
+        }
+      }
+    },
+    "합격선": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exam-ready"
+          }
+        }
+      }
+    },
+    "합격선 %lld점": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pass mark %lld"
+          }
+        }
+      }
+    },
+    "합격선(60점)을 넘었어요": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You cleared the 60-point pass mark"
+          }
+        }
+      }
+    },
+    "합격선은 60점이에요. 초록 표시가 정답이에요": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The pass mark is 60 points. Green marks show the answers."
+          }
+        }
+      }
+    },
+    "합격선은 최근 두 번 모두 %lld점 이상인 잔이에요": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exam-ready means your last two scores were both %lld or higher"
+          }
+        }
+      }
+    },
+    "항목별 채점": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Score by Category"
+          }
+        }
+      }
+    },
+    "홈으로": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Home"
+          }
+        }
+      }
+    },
+    "화이트 와인": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "White Wine"
+          }
+        }
+      }
+    },
+    "화이트 와인 글라스": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "White Wine Glass"
           }
         }
       }

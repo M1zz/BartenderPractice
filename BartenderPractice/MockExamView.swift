@@ -78,7 +78,7 @@ struct MockExamView: View {
             ScrollView(.horizontal, showsIndicators: false) {
                 HStack(spacing: 6) {
                     ForEach(Array(entries.enumerated()), id: \.element.id) { index, entry in
-                        Text(entry.cocktail.name)
+                        Text(entry.cocktail.displayName)
                             .font(.body)
                             .padding(.horizontal, 10)
                             .padding(.vertical, 4)
@@ -147,13 +147,13 @@ struct MockExamView: View {
             }
 
             ForEach(entries) { entry in
-                Section(entry.cocktail.name) {
+                Section(entry.cocktail.displayName) {
                     if let result = entry.result {
                         NavigationLink(value: Route.examResult(cocktail: entry.cocktail,
                                                                attempt: entry.attempt,
                                                                result: result)) {
                             HStack {
-                                Text(entry.cocktail.englishName)
+                                Text(entry.cocktail.originalName ?? String(localized: "채점표 보기"))
                                 Spacer()
                                 Text("\(result.breakdown.total)점")
                                     .foregroundStyle(result.breakdown.isPassed ? Color.green : Color.red)
