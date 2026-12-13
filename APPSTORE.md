@@ -71,6 +71,74 @@ https://m1zz.github.io/BartenderPractice/privacy.html
 
 https://m1zz.github.io/BartenderPractice/
 
+## English (en-US)
+
+### 이름
+
+Bartender Practice: Cocktails
+
+### 부제
+
+Score yourself on 40 cocktails
+
+### 프로모션 텍스트
+
+Pick the glass, ingredients, amounts, method and garnish yourself and see your score. Practice like the real exam with a three-drink, seven-minute mock test.
+
+### 설명
+
+Learn the 40 standard cocktail recipes from Korea's national bartender practical exam by building each drink yourself.
+Pick the glass, ingredients and amounts, method and garnish in order, and get scored out of 100 right away.
+
+Memorizing by reading alone falls apart under exam pressure. Bartender Practice has you choose every step like the real test, and shows where you went wrong next to the correct answer.
+
+How it works
+
+Pick a glass.
+Pick the spirits and ingredients, and how much of each.
+Pick a method: build, stir, shake, float or blend.
+Pick a garnish to see your score and the comparison.
+
+Three ways to practice
+Random practice orders one of the 40 drinks at random.
+Choose a cocktail lets you look at a recipe and practice the one you want.
+Mock exam has you make three drinks in seven minutes, like the real test.
+
+Clear scoring
+Glass, method and garnish are 20 points each, and ingredients are 40.
+Ingredient names and amounts are checked separately, and extra ingredients cost points.
+60 points or more counts as a pass.
+
+Find your weak spots
+See your average score, pass rate and number of attempts at a glance.
+Cocktails with low averages are picked out so you can practice them again.
+
+40 standard recipes
+Browse all 40 exam recipes by base: whiskey, brandy, vodka, gin, rum, tequila, liqueur, wine, Korean traditional liquor and non-alcoholic.
+
+Siri and Shortcuts
+Start random practice or a mock exam with Siri or Shortcuts.
+
+Good to know
+The app is in Korean. Recipes follow the 2025 NCS standard recipes. Before your exam, always check the latest recipes published by HRD Korea.
+Your practice history stays on this device. No sign-up or login needed.
+
+### 키워드
+
+mixology,recipe,exam,quiz,certificate,garnish,shake,stir,whiskey,gin,rum,vodka,bar,drink,test
+
+### 지원 URL
+
+https://m1zz.github.io/BartenderPractice/support.html
+
+### 개인정보처리방침 URL
+
+https://m1zz.github.io/BartenderPractice/privacy.html
+
+### 마케팅 URL
+
+https://m1zz.github.io/BartenderPractice/
+
 ## 심사 메모
 
 <!-- 앱 심사 정보 ▸ 메모 칸에 그대로 올라간다 (영어로, 4000자까지).
