@@ -1,0 +1,56 @@
+{
+  "date": "2026-12-16",
+  "commit": "30359fe",
+  "verdict": "needs-human",
+  "passed": 18,
+  "failed": 1,
+  "device": "iPhone 16 Plus (실기기, POS-KJ29XWKT6H)",
+  "locales": ["ko", "en-US"],
+  "bugs": [
+    {"id": "exam-no-exit", "title": "모의고사를 시작하면 중간에 홈으로 돌아갈 길이 없다(나가기 버튼 없음, 아래로 쓸어도 안 닫힘)", "severity": "medium", "locale": "all", "test": "BartenderPracticeUITests/QACoreTests/test06_MockExamCanBeLeftMidway"}
+  ],
+  "suspects": [
+    {"id": "glass-grid-no-selected-trait", "title": "실습의 잔 고르기 칸이 '선택됨' 을 VoiceOver 에 알리지 않는다", "severity": "low", "locale": "all", "test": "BartenderPracticeUITests/QAButtonTests/test01_PracticeHintPrevExit"},
+    {"id": "onboarding-garnish-covered", "title": "온보딩의 마지막 가니쉬 칸이 아래 '채점하기' 띠에 가려, 쓸어 올려야 고를 수 있다", "severity": "low", "locale": "all", "test": "BartenderPracticeUITests/QACoreTests/test00_FirstLaunchOnboardingScoresOneDrink"},
+    {"id": "practice-start-tap-once", "title": "'이 칵테일로 실습하기' 를 눌렀는데 실습이 안 열린 적이 한 번 있다(다시 돌리니 통과, 재현 못 함)", "severity": "low", "locale": "ko", "test": "BartenderPracticeUITests/QAButtonTests/test01_PracticeHintPrevExit"}
+  ],
+  "notChecked": [
+    "Siri 음성 · 단축어 앱으로 실습 · 모의고사 시작, Siri에게 레시피 묻기 (사람이 볼 것)",
+    "백업 및 복원 실제 동작 (사람이 볼 것)",
+    "피드백 보내기 · 리뷰 남기기 · 개인정보 처리방침 · 지원 페이지 (바깥으로 나가는 것이라 누르지 않음)",
+    "Siri 안내 띠 닫기 (이번 실행에선 이미 닫혀 있었음)",
+    "설정 값('새 디자인 미리 써 보기' 스위치)이 다시 켠 뒤 남는지",
+    "레시피 40종 각각의 정답 대조",
+    "아이패드 · 다른 화면 크기 · 가로 · 다크 모드 · 큰 글자",
+    "ko · en-US 밖의 언어 (이번 실행 범위 아님)"
+  ],
+  "failures": [
+    {"feature": "모의고사", "what": "모의고사를 시작한 뒤 돌아가려 했는데 나가는 버튼이 없고 아래로 쓸어도 닫히지 않는다", "test": "BartenderPracticeUITests/QACoreTests/test06_MockExamCanBeLeftMidway", "locale": "ko"}
+  ],
+  "checks": [
+    {"area": "핵심 기능", "feature": "앱 켜기", "what": "앱을 켜서 화면이 뜨는 것을 봤다", "result": "pass", "test": "BartenderPracticeUITests/LaunchSmokeTests/testAppLaunches"},
+    {"area": "핵심 기능", "feature": "처음 켜면 한 잔 채점해 보기", "what": "새로 설치하고 드라이 마티니의 잔 · 조주법 · 가니쉬를 맞게 골라 100점을 받았고, 다시 켜니 안내가 또 나오지 않았다", "result": "pass", "test": "BartenderPracticeUITests/QACoreTests/test00_FirstLaunchOnboardingScoresOneDrink"},
+    {"area": "핵심 기능", "feature": "칵테일 골라서 실습", "what": "맨해튼을 레시피대로 잔 · 재료와 용량 · 조주법 · 가니쉬를 고르니 100점 합격이 나왔다", "result": "pass", "test": "BartenderPracticeUITests/QACoreTests/test01_PickedCocktailPerfectScoreIs100"},
+    {"area": "핵심 기능", "feature": "틀린 곳을 정답과 나란히 보기", "what": "잔과 조주법을 틀리고 재료를 빼니 불합격, 각 0/20점, 정답 잔 · 조주법, 빠진 재료의 정답 용량이 보였다", "result": "pass", "test": "BartenderPracticeUITests/QACoreTests/test02_WrongChoicesShowCorrectAnswerSideBySide"},
+    {"area": "핵심 기능", "feature": "레시피에 없는 재료 감점", "what": "맨해튼을 맞게 만들고 보드카를 하나 더 넣으니 95점이 나왔다", "result": "pass", "test": "BartenderPracticeUITests/QACoreTests/test03_ExtraIngredientCostsPoints"},
+    {"area": "핵심 기능", "feature": "랜덤 실습", "what": "랜덤 실습으로 한 잔을 주문받아 끝까지 고르니 채점 결과가 나오고 완료로 홈에 돌아왔다", "result": "pass", "test": "BartenderPracticeUITests/QACoreTests/test04_RandomPracticeOrdersAndScores"},
+    {"area": "핵심 기능", "feature": "모의고사 3잔 7분", "what": "모의고사가 1/3잔, 7분에서 줄어드는 타이머로 시작했고 세 잔을 다 내니 평균 점수와 잔별 결과가 나왔다", "result": "pass", "test": "BartenderPracticeUITests/QACoreTests/test05_MockExamThreeDrinksSevenMinutes"},
+    {"area": "핵심 기능", "feature": "모의고사 중간에 나가기", "what": "모의고사 첫 잔에서 돌아가려 했는데 나가는 버튼이 없고 아래로 쓸어도 닫히지 않았다", "result": "fail", "test": "BartenderPracticeUITests/QACoreTests/test06_MockExamCanBeLeftMidway"},
+    {"area": "핵심 기능", "feature": "표준 레시피 40가지 베이스별로 찾기", "what": "레시피가 40종이고, 진으로 거르면 진 칵테일만 나오며 다른 베이스도 모두 비어 있지 않았다", "result": "pass", "test": "BartenderPracticeUITests/QACoreTests/test07_RecipeBookHas40AndFiltersByBase"},
+    {"area": "핵심 기능", "feature": "약한 칵테일 다시 연습", "what": "기록을 비우고 맨해튼을 낮은 점수로 끝내니 '보강이 필요한 칵테일' 에 올라왔고 눌러서 바로 맨해튼 연습으로 갔다", "result": "pass", "test": "BartenderPracticeUITests/QACoreTests/test08_WeakCocktailListedAndPracticeable"},
+    {"area": "저장", "feature": "연습 기록 남기", "what": "불합격 한 잔 뒤 강제로 껐다 켜니 연습 1회, 평균 점수, 합격률 0%, 최근 연습의 맨해튼이 그대로 있었다", "result": "pass", "test": "BartenderPracticeUITests/QAPersistenceTests/test01_PracticeRecordSurvivesForceQuit"},
+    {"area": "저장", "feature": "합격 기록 남기", "what": "100점 한 잔 뒤 강제로 껐다 켜니 평균 100점, 합격률 100%가 그대로 있었다", "result": "pass", "test": "BartenderPracticeUITests/QAPersistenceTests/test02_PassedRecordUpdatesPassRateAfterRelaunch"},
+    {"area": "저장", "feature": "기록 초기화", "what": "기록 초기화 뒤 강제로 껐다 켜도 기록이 비어 있었다", "result": "pass", "test": "BartenderPracticeUITests/QAPersistenceTests/test03_ResetRecordsStaysResetAfterForceQuit"},
+    {"area": "저장", "feature": "설정 값 남기", "what": "바꿀 수 있는 설정('새 디자인 미리 써 보기')을 다시 켠 뒤 남는지 보지 못했다", "result": "skip"},
+    {"area": "다국어", "feature": "영어 화면", "what": "en-US 로 홈부터 실습 4단계 · 결과 · 모의고사 · 설정까지 14화면을 돌았고 한글 섞임 · 키 노출 · 죽음 · 잘림이 없었다", "result": "pass", "locale": "en-US", "test": "BartenderPracticeUITests/QALocaleTests/test_en_US"},
+    {"area": "다국어", "feature": "한국어 화면", "what": "ko 로 같은 14화면을 돌았고 키 노출 · 죽음 · 잘림이 없었다", "result": "pass", "locale": "ko", "test": "BartenderPracticeUITests/QALocaleTests/test_ko"},
+    {"area": "버튼", "feature": "실습 화면의 힌트 · 이전 · 나가기", "what": "힌트가 열리고 닫혔고, 이전으로 가도 고른 잔이 남았고, 나가기로 실습을 떠났다(한 번은 실습이 안 열려 실패, 다시 돌리니 통과)", "result": "pass", "test": "BartenderPracticeUITests/QAButtonTests/test01_PracticeHintPrevExit"},
+    {"area": "버튼", "feature": "같은 칵테일 다시 하기", "what": "결과에서 다시 하기를 누르니 같은 칵테일 1단계가 빈 선택으로 열렸다", "result": "pass", "test": "BartenderPracticeUITests/QAButtonTests/test02_ResultRetrySameCocktail"},
+    {"area": "버튼", "feature": "홈의 레시피 40종 보기", "what": "눌러서 레시피 목록이 열리고 뒤로 홈에 돌아왔다", "result": "pass", "test": "BartenderPracticeUITests/QAButtonTests/test03_HomeRecipeBookLink"},
+    {"area": "버튼", "feature": "설정 화면", "what": "앞으로 만들 기능 · Siri와 단축어 · 백업 및 복원이 열리고 돌아왔으며 버전이 보였다", "result": "pass", "test": "BartenderPracticeUITests/QAButtonTests/test04_SettingsRowsOpenAndReturn"},
+    {"area": "버튼", "feature": "Siri 안내 띠 닫기", "what": "이번 실행에선 안내 띠가 이미 닫혀 있어 누르지 못했다", "result": "skip", "test": "BartenderPracticeUITests/QAButtonTests/test05_SiriTipCloses"},
+    {"area": "버튼", "feature": "피드백 · 리뷰", "what": "바깥으로 나가는 버튼이라 켜져 있는지만 보고 누르지 않았다", "result": "skip"},
+    {"area": "버튼", "feature": "개인정보 처리방침 · 지원 페이지", "what": "바깥으로 나가는 링크라 있는지만 보고 누르지 않았다", "result": "skip"},
+    {"area": "버튼", "feature": "백업 및 복원 실제 동작", "what": "화면이 열리는 것만 보고 실제 백업 · 복원은 하지 않았다", "result": "skip"}
+  ]
+}
