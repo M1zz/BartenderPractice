@@ -17,6 +17,7 @@ struct SettingsView: View {
             }
             Section("지원") {
                 LeeoSupportSection<BartenderSpec>()
+                LeeoShareAppLink<BartenderSpec>()
             }
         }
         .navigationTitle("설정")
