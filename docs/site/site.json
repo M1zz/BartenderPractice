@@ -1,0 +1,39 @@
+{
+  "name": {
+    "en": "Bartender Practice",
+    "ko": "조주 연습"
+  },
+  "url": "https://m1zz.github.io/BartenderPractice/",
+  "appStoreId": "6827375122",
+  "email": "leeo@kakao.com",
+  "copyright": "Bartender Practice",
+  "year": 2026,
+  "color": {
+    "light": "#A8502F",
+    "dark": "#E58A68",
+    "darkBg": "#0a0d0f"
+  },
+  "shots": [
+    "02-practice",
+    "03-result",
+    "04-exam",
+    "05-recipe"
+  ],
+  "shotsFrom": "raw",
+  "shotsFallback": "en",
+  "frame": "phone",
+  "locales": [
+    {
+      "code": "en",
+      "path": "en/",
+      "shots": "en",
+      "name": "English"
+    },
+    {
+      "code": "ko",
+      "path": "",
+      "shots": ".",
+      "name": "한국어"
+    }
+  ]
+}

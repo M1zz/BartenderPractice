@@ -1,0 +1,81 @@
+{
+  "title": "Bartender Practice: build 40 cocktails and score yourself",
+  "description": "Pick the glass, ingredients, method and garnish yourself, then see your score. Practice the 40 recipes of Korea's bartender exam.",
+  "hero": {
+    "headline": "Build the drink.\nSee your score.",
+    "lead": "Choose the glass, ingredients and amounts, method and garnish, and get scored out of 100 right away.",
+    "cta": "Get it free on the App Store",
+    "note": "The App Store version is in Korean for now. English comes with the next update. No sign-up needed."
+  },
+  "problem": {
+    "title": "Know the recipe until the clock starts?",
+    "text": "Memorizing by reading falls apart under pressure. Here you choose every step like the real test, and see where you went wrong."
+  },
+  "features": [
+    {
+      "title": "Scoring that shows the mistake",
+      "text": "Glass, method and garnish are 20 points each, ingredients are 40. Names and amounts are checked separately, and 60 points is a pass.",
+      "shot": "03-result"
+    },
+    {
+      "title": "A mock exam with a real clock",
+      "text": "Three drinks in seven minutes, like Korea's national practical exam.",
+      "shot": "04-exam"
+    },
+    {
+      "title": "All 40 standard recipes",
+      "text": "Browse by base, from whiskey and gin to Korean traditional liquor. Cocktails with low averages are picked out so you can practice them again.",
+      "shot": "05-recipe"
+    }
+  ],
+  "steps": {
+    "title": "Three steps to start",
+    "items": [
+      {
+        "title": "Take an order",
+        "text": "Random, or a cocktail you choose."
+      },
+      {
+        "title": "Build it step by step",
+        "text": "Glass, ingredients, method, garnish."
+      },
+      {
+        "title": "Compare",
+        "text": "Your picks next to the correct answer."
+      }
+    ]
+  },
+  "faq": {
+    "title": "Questions",
+    "items": [
+      {
+        "q": "Which recipes does it use?",
+        "a": "The 2025 NCS standard recipes for Korea's bartender practical exam. Before your exam, check the latest recipes published by HRD Korea."
+      },
+      {
+        "q": "Is it useful if I'm not taking the exam?",
+        "a": "Yes. It is a hands-on way to learn 40 classic and Korean cocktails."
+      },
+      {
+        "q": "Where is my history stored?",
+        "a": "Only on your device. There is no login."
+      }
+    ]
+  },
+  "closing": {
+    "headline": "Take your\nfirst order",
+    "cta": "Get it free on the App Store"
+  },
+  "ui": {
+    "skip": "Skip to content",
+    "languages": "Language",
+    "privacy": "Privacy Policy",
+    "contact": "Questions or ideas? Email {email}.",
+    "links": [
+      [
+        "Support",
+        "support.html"
+      ]
+    ]
+  }
+}

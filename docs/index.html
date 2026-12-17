@@ -1,54 +1,135 @@
 <!doctype html>
-<html lang="ko">
+<html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>조주 연습 — 조주기능사 실기 연습</title>
-<meta name="description" content="조주기능사 실기 표준 레시피 40가지를 직접 골라 보고 바로 채점하는 연습 앱">
-<link rel="canonical" href="https://m1zz.github.io/BartenderPractice/">
-<link rel="alternate" hreflang="ko" href="https://m1zz.github.io/BartenderPractice/">
-<link rel="alternate" hreflang="en" href="https://m1zz.github.io/BartenderPractice/en/">
-<link rel="alternate" hreflang="x-default" href="https://m1zz.github.io/BartenderPractice/">
-<link rel="icon" href="icon.png">
-<style>
-:root{--bg:#f7f3ee;--card:#fff;--text:#231a22;--muted:#6f6670;--border:#e8e0d8;--accent:#c4633f}
-@media (prefers-color-scheme:dark){:root{--bg:#141019;--card:#211a26;--text:#f6eee4;--muted:#a69ba8;--border:#352b3a;--accent:#e08660}}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif;line-height:1.7;-webkit-font-smoothing:antialiased}
-.wrap{max-width:720px;margin:0 auto;padding:48px 20px 80px}img.logo{width:64px;height:64px;border-radius:15px;box-shadow:0 2px 10px rgba(0,0,0,.18)}
-h1{font-size:30px;margin:16px 0 4px;letter-spacing:-.02em}.sub{color:var(--muted);margin:0 0 20px}
-.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:22px 24px;margin:16px 0}
-h2{font-size:19px;margin:2px 0 8px}ul{padding-left:20px}li{margin:5px 0}a{color:var(--accent)}
-nav{display:flex;gap:14px;flex-wrap:wrap;margin-top:8px}footer{color:var(--muted);font-size:14px;text-align:center;margin-top:36px}
-</style>
-<meta property="og:type" content="website">
-<meta property="og:title" content="조주 연습 — 조주기능사 실기 연습">
-<meta property="og:description" content="조주기능사 실기 표준 레시피 40가지를 직접 골라 보고 바로 채점하는 연습 앱">
-<meta property="og:url" content="https://m1zz.github.io/BartenderPractice/">
-<meta property="og:image" content="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/25/6f/99/256f99ff-a614-fe8f-fc02-59518e6e7e36/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg">
-<meta name="twitter:card" content="summary">
-<meta name="apple-itunes-app" content="app-id=6827375122">
-<!-- seo:app -->
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "조주 연습: 조주기능사 실기 · 바텐더", "description": "조주기능사 실기 표준 레시피 40가지를 직접 골라 보고 바로 채점하는 연습 앱", "url": "https://m1zz.github.io/BartenderPractice/", "inLanguage": "ko", "operatingSystem": "iOS", "applicationCategory": "EducationalApplication", "image": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/25/6f/99/256f99ff-a614-fe8f-fc02-59518e6e7e36/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg", "downloadUrl": "https://apps.apple.com/kr/app/%EC%A1%B0%EC%A3%BC-%EC%97%B0%EC%8A%B5-%EC%A1%B0%EC%A3%BC%EA%B8%B0%EB%8A%A5%EC%82%AC-%EC%8B%A4%EA%B8%B0-%EB%B0%94%ED%85%90%EB%8D%94/id6827375122", "author": {"@type": "Person", "name": "hyunho lee"}, "offers": {"@type": "Offer", "price": 0.0, "priceCurrency": "KRW"}}</script>
-<!-- /seo:app -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bartender Practice: build 40 cocktails and score yourself</title>
+  <meta name="description" content="Pick the glass, ingredients, method and garnish yourself, then see your score. Practice the 40 recipes of Korea&#x27;s bartender exam.">
+  <meta name="theme-color" content="#A8502F" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0a0d0f" media="(prefers-color-scheme: dark)">
+  <meta name="apple-itunes-app" content="app-id=6827375122">
+  <link rel="canonical" href="https://m1zz.github.io/BartenderPractice/en/">
+  <link rel="alternate" hreflang="en" href="https://m1zz.github.io/BartenderPractice/en/">
+  <link rel="alternate" hreflang="ko" href="https://m1zz.github.io/BartenderPractice/ko/">
+  <link rel="alternate" hreflang="x-default" href="https://m1zz.github.io/BartenderPractice/en/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Bartender Practice: build 40 cocktails and score yourself">
+  <meta property="og:description" content="Pick the glass, ingredients, method and garnish yourself, then see your score. Practice the 40 recipes of Korea&#x27;s bartender exam.">
+  <meta property="og:url" content="https://m1zz.github.io/BartenderPractice/en/">
+  <meta property="og:image" content="https://m1zz.github.io/BartenderPractice/img/en/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="icon.png">
+  <link rel="apple-touch-icon" href="icon.png">
+  <link rel="stylesheet" href="sitegen.css">
+  <style>:root{--accent:#A8502F}@media (prefers-color-scheme:dark){:root{--accent:#E58A68}}</style>
+  <script>document.documentElement.classList.add("js")</script>
+  <script>(function () {
+    var P = {"en": "en/", "ko": "ko/"}, here = "en", want;
+    try { want = localStorage.getItem("sitegen-lang"); } catch (e) {}
+    function match(tag) {
+      var t = (tag || "").toLowerCase(), b = t.split("-")[0], ks = Object.keys(P), i;
+      for (i = 0; i < ks.length; i++) if (ks[i].toLowerCase() === t) return ks[i];
+      if (b === "zh") return /hant|tw|hk|mo/.test(t) ? (P["zh-Hant"] !== undefined ? "zh-Hant" : null) : (P["zh-Hans"] !== undefined ? "zh-Hans" : null);
+      if (b === "no" || b === "nn") b = "nb";
+      if (P[b] !== undefined) return b;
+      for (i = 0; i < ks.length; i++) if (ks[i].toLowerCase().split("-")[0] === b) return ks[i];
+      return null;
+    }
+    if (!(want in P)) {
+      want = null;
+      var ls = navigator.languages || [navigator.language];
+      for (var i = 0; i < ls.length && !want; i++) want = match(ls[i]);
+    }
+    if (want && want !== here) location.replace(P[want] + location.hash);
+  })();</script>
 </head>
 <body>
-<div class="wrap">
-<img class="logo" src="icon.png" alt="조주 연습 아이콘">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="bar">
+    <a class="brand" href="en/"><img src="icon.png" alt="" width="32" height="32">Bartender Practice</a>
+    <a class="lang-link" href="#languages">Language</a>
+  </header>
 
-<h1>조주 연습</h1>
-<p class="sub">조주기능사 실기 표준 레시피 40가지를 직접 골라 보며 외우는 iPhone · iPad 앱</p>
-<div class="card"><h2>이렇게 연습합니다</h2>
-<p>주문받은 칵테일의 잔, 재료와 용량, 조주법, 가니쉬를 순서대로 고르면 100점 만점으로 바로 채점하고 정답과 나란히 보여 줍니다.</p>
-<ul><li>랜덤 실습: 40가지 가운데 한 잔을 무작위로 주문받습니다.</li>
-<li>칵테일 골라서 실습: 레시피를 보고 원하는 칵테일로 연습합니다.</li>
-<li>모의고사: 실제 시험처럼 세 잔을 7분 안에 만듭니다.</li></ul></div>
-<div class="card"><h2>채점 기준</h2>
-<ul><li>잔, 조주법, 가니쉬 각 20점, 재료 40점</li>
-<li>재료는 이름과 용량을 따로 보고, 레시피에 없는 재료는 감점합니다.</li>
-<li>60점 이상이면 합격으로 표시합니다.</li></ul></div>
-<div class="card"><h2>레시피 기준</h2>
-<p>2025년 NCS 기준 표준 레시피를 바탕으로 정리했습니다. 시험 전에는 한국산업인력공단이 공개한 최신 레시피를 꼭 함께 확인하세요.</p></div>
-<footer><nav style="justify-content:center"><a href="./">소개</a><a href="support.html">지원</a><a href="privacy.html">개인정보처리방침</a><a href="en/" hreflang="en" lang="en">English</a></nav></footer>
-</div>
+  <main id="main">
+    <section class="hero">
+      <div class="copy">
+        <h1>Build the drink.<br>See your score.</h1>
+        <p class="lead">Choose the glass, ingredients and amounts, method and garnish, and get scored out of 100 right away.</p>
+        <div class="actions"><a class="cta" href="https://apps.apple.com/app/id6827375122?pt=121139664&ct=web-landing">Get it free on the App Store</a></div>
+        <p class="muted small">The App Store version is in Korean for now. English comes with the next update. No sign-up needed.</p>
+      </div>
+      <div class="phone"><img src="img/en/02-practice.jpg" alt="Build the drink. See your score." width="600" height="1303" decoding="async"></div>
+    </section>
+
+
+
+    <section class="problem reveal">
+      <h2>Know the recipe until the clock starts?</h2>
+      <p>Memorizing by reading falls apart under pressure. Here you choose every step like the real test, and see where you went wrong.</p>
+    </section>
+
+    <section class="feature reveal">
+      <div class="copy">
+        <h2>Scoring that shows the mistake</h2>
+        <p>Glass, method and garnish are 20 points each, ingredients are 40. Names and amounts are checked separately, and 60 points is a pass.</p>
+      </div>
+      <div class="phone"><img src="img/en/03-result.jpg" alt="Scoring that shows the mistake" width="600" height="1303" loading="lazy" decoding="async"></div>
+    </section>
+
+    <section class="feature reveal">
+      <div class="copy">
+        <h2>A mock exam with a real clock</h2>
+        <p>Three drinks in seven minutes, like Korea's national practical exam.</p>
+      </div>
+      <div class="phone"><img src="img/en/04-exam.jpg" alt="A mock exam with a real clock" width="600" height="1303" loading="lazy" decoding="async"></div>
+    </section>
+
+    <section class="feature reveal">
+      <div class="copy">
+        <h2>All 40 standard recipes</h2>
+        <p>Browse by base, from whiskey and gin to Korean traditional liquor. Cocktails with low averages are picked out so you can practice them again.</p>
+      </div>
+      <div class="phone"><img src="img/en/05-recipe.jpg" alt="All 40 standard recipes" width="600" height="1303" loading="lazy" decoding="async"></div>
+    </section>
+
+    <section class="reveal">
+      <h2>Three steps to start</h2>
+      <ol class="steps"><li class="card"><span class="n">1</span><h3>Take an order</h3><p>Random, or a cocktail you choose.</p></li>
+<li class="card"><span class="n">2</span><h3>Build it step by step</h3><p>Glass, ingredients, method, garnish.</p></li>
+<li class="card"><span class="n">3</span><h3>Compare</h3><p>Your picks next to the correct answer.</p></li></ol>
+    </section>
+
+
+
+
+    <section class="reveal" id="faq">
+      <h2>Questions</h2>
+      <div class="faq"><details><summary>Which recipes does it use?</summary><p>The 2025 NCS standard recipes for Korea's bartender practical exam. Before your exam, check the latest recipes published by HRD Korea.</p></details>
+<details><summary>Is it useful if I'm not taking the exam?</summary><p>Yes. It is a hands-on way to learn 40 classic and Korean cocktails.</p></details>
+<details><summary>Where is my history stored?</summary><p>Only on your device. There is no login.</p></details></div>
+      <p class="contact">Questions or ideas? Email <a href="mailto:leeo@kakao.com">leeo@kakao.com</a>.</p>
+    </section>
+
+    <section class="closing reveal">
+      <h2>Take your<br>first order</h2>
+      <a class="cta" href="https://apps.apple.com/app/id6827375122?pt=121139664&ct=web-landing">Get it free on the App Store</a>
+    </section>
+  </main>
+
+  <footer>
+    <nav id="languages" class="langs" aria-label="Language"><a href="en/" hreflang="en" lang="en" aria-current="page">English</a>
+<a href="ko/" hreflang="ko" lang="ko">한국어</a></nav>
+    <p><a href="en/privacy.html">Privacy Policy</a> · <a href="en/support.html">Support</a> · <a href="mailto:leeo@kakao.com">leeo@kakao.com</a> · © 2026 Bartender Practice</p>
+  </footer>
+
+  <script>
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target) }
+    }), { rootMargin: "0px 0px -10% 0px" });
+    document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+    document.querySelectorAll(".langs a").forEach(a => a.addEventListener("click", () => {
+      try { localStorage.setItem("sitegen-lang", a.hreflang) } catch (e) {}
+    }));
+  </script>
 </body>
 </html>
