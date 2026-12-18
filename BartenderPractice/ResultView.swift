@@ -181,6 +181,24 @@ struct IngredientCheckRow: View {
     }
 }
 
+/// 합격 · 불합격을 색으로 보이는 점수. "색 없이 구별" 을 켠 사람에게는 기호를 함께 붙인다.
+struct PassScoreText: View {
+    let text: LocalizedStringKey
+    let isPassed: Bool
+    @Environment(\.accessibilityDifferentiateWithoutColor) private var withoutColor
+
+    var body: some View {
+        HStack(spacing: 4) {
+            if withoutColor {
+                Image(systemName: isPassed ? "checkmark" : "xmark")
+                    .accessibilityHidden(true)
+            }
+            Text(text)
+        }
+        .foregroundStyle(isPassed ? Color.green : Color.red)
+    }
+}
+
 private func sampleAttempt() -> Attempt {
     var attempt = Attempt()
     attempt.glass = .cocktail

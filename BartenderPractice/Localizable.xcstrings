@@ -340,6 +340,22 @@
         }
       }
     },
+    "1분 남았어요": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "One minute left"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1분 남았어요"
+          }
+        }
+      }
+    },
     "2/2": {
       "localizations": {
         "en": {
@@ -1162,6 +1178,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Lemon Juice"
+          }
+        }
+      }
+    },
+    "레시피": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recipes"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "레시피"
           }
         }
       }
@@ -3011,6 +3043,22 @@
         }
       }
     },
+    "한 잔을 만들어 채점받으면 여기에 쌓여요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Make a drink and get it scored to see it here."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "한 잔을 만들어 채점받으면 여기에 쌓여요."
+          }
+        }
+      }
+    },
     "합격": {
       "localizations": {
         "en": {
@@ -3119,6 +3167,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "White Wine Glass"
+          }
+        }
+      }
+    },
+    "힌트": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hint"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "힌트"
           }
         }
       }

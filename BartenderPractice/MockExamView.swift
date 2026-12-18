@@ -19,6 +19,7 @@ struct MockExamView: View {
     @State private var timedOut = false
     /// 새 디자인이면 같은 흐름(3잔 · 7분)을 전표와 채점표 모양으로 보인다.
     @AppStorage(NewDesign.key) private var newDesign = false
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     private let timer = Timer.publish(every: 1, on: .main, in: .common).autoconnect()
 
@@ -58,6 +59,10 @@ struct MockExamView: View {
             guard !isFinished else { return }
             if remaining > 0 {
                 remaining -= 1
+                // 시계를 보지 못하는 사람에게도 마지막 1분을 알린다.
+                if remaining == 60 {
+                    AccessibilityNotification.Announcement(String(localized: "1분 남았어요")).post()
+                }
             } else {
                 timedOut = true
                 finish()
@@ -74,6 +79,8 @@ struct MockExamView: View {
                 Label(timeString, systemImage: "timer")
                     .font(.body.monospacedDigit().weight(.semibold))
                     .foregroundStyle(remaining <= 60 ? Color.red : Color.primary)
+                    .contentTransition(.numericText(countsDown: true))
+                    .animation(reduceMotion ? nil : .default, value: remaining)
             }
             ScrollView(.horizontal, showsIndicators: false) {
                 HStack(spacing: 6) {
@@ -155,8 +162,7 @@ struct MockExamView: View {
                             HStack {
                                 Text(entry.cocktail.originalName ?? String(localized: "채점표 보기"))
                                 Spacer()
-                                Text("\(result.breakdown.total)점")
-                                    .foregroundStyle(result.breakdown.isPassed ? Color.green : Color.red)
+                                PassScoreText(text: "\(result.breakdown.total)점", isPassed: result.breakdown.isPassed)
                                     .fontWeight(.semibold)
                             }
                         }

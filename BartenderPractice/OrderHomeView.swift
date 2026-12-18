@@ -118,6 +118,7 @@ struct OrderHomeView: View {
                 if let cocktail = board.nextOrder() { path.append(.practice(cocktail)) }
             }
             .buttonStyle(BarButtonStyle(kind: .coral))
+            .accessibilityInputLabels([Text("주문 받기"), Text("주문")])
             .padding(.bottom, 10)
 
             Rectangle().fill(BarPalette.line).frame(height: 1)
@@ -276,6 +277,8 @@ struct TicketRecipe: View {
         .font(.body)
         .foregroundStyle(BarPalette.ink)
         .frame(maxWidth: .infinity, alignment: .leading)
+        // 레시피를 메모에 옮겨 적을 수 있게
+        .textSelection(.enabled)
     }
 
     private func row<Content: View>(_ title: LocalizedStringKey, @ViewBuilder content: () -> Content) -> some View {
@@ -311,12 +314,10 @@ struct OrderHistoryView: View {
 
     var body: some View {
         List {
-            if history.records.isEmpty {
-                Text("아직 기록이 없어요").foregroundStyle(BarPalette.sub)
-            } else {
+            if !history.records.isEmpty {
                 Section {
                     LabeledContent("평균", value: String(localized: "\(history.averageScore ?? 0)점"))
-                    LabeledContent("합격률", value: "\(history.passRate ?? 0)%")
+                    LabeledContent("합격률", value: (history.passRate ?? 0).formatted(.percent))
                     LabeledContent("연습 횟수", value: String(localized: "\(history.records.count)회"))
                 }
                 Section("최근 연습") {
@@ -339,6 +340,12 @@ struct OrderHistoryView: View {
                 Section {
                     Button("기록 초기화", role: .destructive) { showClearConfirm = true }
                 }
+            }
+        }
+        .overlay {
+            if history.records.isEmpty {
+                ContentUnavailableView("아직 기록이 없어요", systemImage: "wineglass",
+                                       description: Text("한 잔을 만들어 채점받으면 여기에 쌓여요."))
             }
         }
         .navigationTitle("연습 기록")

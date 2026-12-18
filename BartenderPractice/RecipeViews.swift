@@ -38,6 +38,11 @@ struct RecipeListView: View {
             }
         }
         .searchable(text: $searchText, prompt: "칵테일 또는 재료 검색")
+        .overlay {
+            if filtered.isEmpty {
+                ContentUnavailableView.search(text: searchText)
+            }
+        }
         .navigationTitle("레시피 40")
     }
 
@@ -149,6 +154,8 @@ struct RecipeDetailView: View {
                 }
             }
         }
+        // 레시피를 메모에 옮겨 적을 수 있게
+        .textSelection(.enabled)
         .navigationTitle(cocktail.englishName)
         .navigationBarTitleDisplayMode(.inline)
     }

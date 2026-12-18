@@ -56,9 +56,14 @@ struct OrderPracticeView: View {
                         }
                         .tint(BarPalette.ink)
                         .accessibilityLabel("레시피 힌트")
+                        .accessibilityInputLabels([Text("레시피 힌트"), Text("힌트")])
                     }
                 }
             }
+        }
+        // 채점이 나오면 합격은 성공, 불합격은 실패 진동
+        .sensoryFeedback(trigger: result) { _, new in
+            new.map { $0.breakdown.isPassed ? .success : .error }
         }
         .sheet(isPresented: $showRecipeHint) {
             NavigationStack {

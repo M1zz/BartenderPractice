@@ -63,18 +63,21 @@ struct HomeView: View {
                             title: "랜덤 실습",
                             subtitle: "40종 중 한 잔을 무작위로 주문받습니다")
                 }
+                .accessibilityInputLabels([Text("랜덤 실습")])
 
                 NavigationLink(value: Route.recipeList) {
                     ModeRow(icon: "list.bullet.rectangle", color: .blue,
                             title: "칵테일 골라서 실습",
                             subtitle: "레시피를 보고 원하는 칵테일로 연습")
                 }
+                .accessibilityInputLabels([Text("칵테일 골라서 실습"), Text("레시피")])
 
                 NavigationLink(value: Route.mockExam) {
                     ModeRow(icon: "timer", color: .red,
                             title: "모의고사",
                             subtitle: "실제 시험처럼 3잔 · 7분")
                 }
+                .accessibilityInputLabels([Text("모의고사")])
             } header: {
                 Text("실습")
             } footer: {
@@ -86,7 +89,7 @@ struct HomeView: View {
                 Section("나의 기록") {
                     HStack {
                         StatTile(title: "평균", value: String(localized: "\(history.averageScore ?? 0)점"))
-                        StatTile(title: "합격률", value: "\(history.passRate ?? 0)%")
+                        StatTile(title: "합격률", value: (history.passRate ?? 0).formatted(.percent))
                         StatTile(title: "연습 횟수", value: String(localized: "\(history.records.count)회"))
                     }
                     .listRowInsets(EdgeInsets(top: 8, leading: 16, bottom: 8, trailing: 16))
@@ -100,9 +103,9 @@ struct HomeView: View {
                                 HStack {
                                     CocktailRow(cocktail: item.cocktail)
                                     Spacer()
-                                    Text("평균 \(item.average)점")
+                                    PassScoreText(text: "평균 \(item.average)점",
+                                                  isPassed: item.average >= ScoreBreakdown.passLine)
                                         .font(.body)
-                                        .foregroundStyle(item.average >= ScoreBreakdown.passLine ? Color.green : Color.red)
                                 }
                             }
                         }
@@ -126,9 +129,8 @@ struct HomeView: View {
                                         .padding(.horizontal, 6).padding(.vertical, 2)
                                         .background(Capsule().fill(Color.red.opacity(0.15)))
                                 }
-                                Text("\(record.score.total)점")
+                                PassScoreText(text: "\(record.score.total)점", isPassed: record.score.isPassed)
                                     .fontWeight(.semibold)
-                                    .foregroundStyle(record.score.isPassed ? Color.green : Color.red)
                             }
                         }
                     }
@@ -184,9 +186,14 @@ struct StatTile: View {
         VStack(spacing: 4) {
             Text(value)
                 .font(.title3.bold().monospacedDigit())
+                .contentTransition(.numericText())
+            // 세 칸이 한 줄에 놓여 좁다. 긴 이름은 자간을 좁혀 한 줄에 담는다.
             Text(title)
                 .font(.body)
                 .foregroundStyle(.secondary)
+                .lineLimit(1)
+                .allowsTightening(true)
+                .minimumScaleFactor(0.8)
         }
         .frame(maxWidth: .infinity)
         .padding(.vertical, 10)

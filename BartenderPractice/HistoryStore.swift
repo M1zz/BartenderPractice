@@ -1,5 +1,6 @@
 import Foundation
 import Combine
+import OSLog
 import LeeoKit
 
 struct PracticeRecord: Identifiable, Codable, Hashable {
@@ -76,14 +77,29 @@ final class HistoryStore: ObservableObject {
 
     // MARK: Persistence
 
+    private static let log = Logger(subsystem: "com.leeo.BartenderPractice", category: "history")
+
+    /// 읽지 못한 기록의 원본을 두는 곳. 다음 저장이 빈 기록으로 덮어써도 원본은 남는다.
+    private var unreadableKey: String { key + ".unreadable" }
+
     private func load() {
-        guard let data = UserDefaults.standard.data(forKey: key),
-              let decoded = try? JSONDecoder().decode([PracticeRecord].self, from: data) else { return }
-        records = decoded
+        guard let data = UserDefaults.standard.data(forKey: key) else { return }
+        do {
+            records = try JSONDecoder().decode([PracticeRecord].self, from: data)
+        } catch {
+            Self.log.error("연습 기록을 읽지 못해 원본을 보존함: \(error.localizedDescription, privacy: .public)")
+            // 처음 읽지 못한 원본을 지킨다 — 이미 보존해 둔 것이 있으면 덮지 않는다.
+            if UserDefaults.standard.data(forKey: unreadableKey) == nil {
+                UserDefaults.standard.set(data, forKey: unreadableKey)
+            }
+        }
     }
 
     private func save() {
-        guard let data = try? JSONEncoder().encode(records) else { return }
-        UserDefaults.standard.set(data, forKey: key)
+        do {
+            UserDefaults.standard.set(try JSONEncoder().encode(records), forKey: key)
+        } catch {
+            Self.log.error("연습 기록을 저장하지 못함: \(error.localizedDescription, privacy: .public)")
+        }
     }
 }

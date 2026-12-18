@@ -197,6 +197,7 @@ struct OrderExamBar: View {
     let entries: [MockExamView.Entry]
     let currentIndex: Int
     let remaining: Int
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
@@ -206,6 +207,8 @@ struct OrderExamBar: View {
                 Label(String(format: "%d:%02d", remaining / 60, remaining % 60), systemImage: "timer")
                     .font(.barMono.weight(.bold))
                     .foregroundStyle(remaining <= 60 ? BarPalette.coral : BarPalette.ink)
+                    .contentTransition(.numericText(countsDown: true))
+                    .animation(reduceMotion ? nil : .default, value: remaining)
                     .accessibilityLabel("남은 시간 \(remaining / 60)분 \(remaining % 60)초")
             }
             FlowLayout(spacing: 6) {
