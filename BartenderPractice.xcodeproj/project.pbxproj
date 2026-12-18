@@ -19,12 +19,20 @@
 			remoteGlobalIDString = B7A1C0DE000000000000A006;
 			remoteInfo = BartenderPractice;
 		};
+		B7A1C0DE00000000000B0007 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = B7A1C0DE000000000000A00A /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = B7A1C0DE000000000000A006;
+			remoteInfo = BartenderPractice;
+		};
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
 		71A4D89028800FF7407CA124 /* BartenderPracticeUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = BartenderPracticeUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		B7A1C0DE000000000000A005 /* BartenderPractice.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = BartenderPractice.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		C8E9DB33185F70EAA17EF96B /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.0.sdk/System/Library/Frameworks/Foundation.framework; sourceTree = DEVELOPER_DIR; };
+		B7A1C0DE00000000000B0002 /* BartenderPracticeTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = BartenderPracticeTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -40,6 +48,13 @@
 			exceptions = (
 			);
 			path = BartenderPractice;
+			sourceTree = "<group>";
+		};
+		B7A1C0DE00000000000B0003 /* BartenderPracticeTests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+			);
+			path = BartenderPracticeTests;
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
@@ -61,6 +76,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		B7A1C0DE00000000000B0005 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
@@ -79,6 +101,7 @@
 				B7A1C0DE000000000000A004 /* Products */,
 				F1CB3DA37E33FAD805BEF8CD /* Frameworks */,
 				023BFD8BD6B7CA47CA266EE7 /* BartenderPracticeUITests */,
+				B7A1C0DE00000000000B0003 /* BartenderPracticeTests */,
 			);
 			sourceTree = "<group>";
 		};
@@ -87,6 +110,7 @@
 			children = (
 				B7A1C0DE000000000000A005 /* BartenderPractice.app */,
 				71A4D89028800FF7407CA124 /* BartenderPracticeUITests.xctest */,
+				B7A1C0DE00000000000B0002 /* BartenderPracticeTests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -146,6 +170,27 @@
 			productReference = B7A1C0DE000000000000A005 /* BartenderPractice.app */;
 			productType = "com.apple.product-type.application";
 		};
+		B7A1C0DE00000000000B0001 /* BartenderPracticeTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = B7A1C0DE00000000000B0009 /* Build configuration list for PBXNativeTarget "BartenderPracticeTests" */;
+			buildPhases = (
+				B7A1C0DE00000000000B0004 /* Sources */,
+				B7A1C0DE00000000000B0005 /* Frameworks */,
+				B7A1C0DE00000000000B0006 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				B7A1C0DE00000000000B0008 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				B7A1C0DE00000000000B0003 /* BartenderPracticeTests */,
+			);
+			name = BartenderPracticeTests;
+			productName = BartenderPracticeTests;
+			productReference = B7A1C0DE00000000000B0002 /* BartenderPracticeTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -181,6 +226,7 @@
 			targets = (
 				B7A1C0DE000000000000A006 /* BartenderPractice */,
 				7C7CDAFA003388DF8C511578 /* BartenderPracticeUITests */,
+				B7A1C0DE00000000000B0001 /* BartenderPracticeTests */,
 			);
 		};
 /* End PBXProject section */
@@ -194,6 +240,13 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 		DC1E479A04FEDCD5E8419245 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B7A1C0DE00000000000B0006 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -217,6 +270,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		B7A1C0DE00000000000B0004 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
@@ -225,6 +285,11 @@
 			name = BartenderPractice;
 			target = B7A1C0DE000000000000A006 /* BartenderPractice */;
 			targetProxy = B4BE0CEA8878968B79DA8F74 /* PBXContainerItemProxy */;
+		};
+		B7A1C0DE00000000000B0008 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = B7A1C0DE000000000000A006 /* BartenderPractice */;
+			targetProxy = B7A1C0DE00000000000B0007 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -445,6 +510,42 @@
 			};
 			name = Debug;
 		};
+		B7A1C0DE00000000000B000A /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = QGAQ3AY3R3;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.leeo.BartenderPractice.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/BartenderPractice.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/BartenderPractice";
+			};
+			name = Debug;
+		};
+		B7A1C0DE00000000000B000B /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = QGAQ3AY3R3;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.leeo.BartenderPractice.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/BartenderPractice.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/BartenderPractice";
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -471,6 +572,15 @@
 			buildConfigurations = (
 				B7A1C0DE000000000000A00C /* Debug */,
 				B7A1C0DE000000000000A00D /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		B7A1C0DE00000000000B0009 /* Build configuration list for PBXNativeTarget "BartenderPracticeTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B7A1C0DE00000000000B000A /* Debug */,
+				B7A1C0DE00000000000B000B /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

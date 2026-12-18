@@ -41,11 +41,12 @@ if [ -z "$DEST_ID" ]; then
 fi
 DEST="platform=iOS Simulator,id=$DEST_ID"
 
-echo "🔨 빌드 확인 ($SCHEME) — 테스트 타겟이 아직 없다"
-xcodebuild build \
+echo "🧪 단위 테스트 ($SCHEME) — 채점 규칙 · 영어 이름 · 기록 보존 · LeeoKit 출시 점검"
+xcodebuild test \
   "$PROJECT_FLAG" "$PROJECT" \
   -scheme "$SCHEME" \
   -destination "$DEST" \
+  -only-testing:BartenderPracticeTests \
   -quiet
 
 echo ""
