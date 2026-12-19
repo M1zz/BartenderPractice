@@ -13,6 +13,9 @@ struct SettingsView: View {
                 }
             }
             Section {
+                LeeoTipJarLink<BartenderSpec>(tipJar: BartenderSpec.tipJar)
+            }
+            Section {
                 NavigationLink(LeeoRoadmapText.entry) { LeeoRoadmapView<BartenderSpec>() }
             }
             Section("지원") {

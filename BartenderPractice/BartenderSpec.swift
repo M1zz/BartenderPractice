@@ -19,7 +19,13 @@ enum BartenderSpec: LeeoAppSpec {
         supportURL: URL(string: "https://m1zz.github.io/BartenderPractice/support.html")!
     )
 
+    /// 무료 앱. 기능은 팔지 않고 응원(팁)만 받는다.
     static let monetization = LeeoMonetization.free
+
+    /// 개발자 응원(팁). 소모성 세 가지, 작은 것부터. 기능을 열지 않는다 — 무료 앱이라 혼자 돈다(`startStandalone`).
+    @MainActor static let tipJar = LeeoTipJar(config: LeeoTipJarConfig(productIDs: [
+        "com.leeo.BartenderPractice.tip.small", "com.leeo.BartenderPractice.tip.medium", "com.leeo.BartenderPractice.tip.large",
+    ]))
 
     static let dataPromise = LeeoDataPromise(
         onDevice: [NSLocalizedString("연습 기록과 점수", comment: "Data promise")],

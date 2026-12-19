@@ -39,6 +39,8 @@ struct BartenderPracticeApp: App {
                     .leeoCelebrations(appName: BartenderSpec.displayName)
                     // 연습을 마친 뒤 즐겁게 쓰는지 한 번 묻는다 (만족 → 리뷰, 아쉬움 → 의견)
                     .leeoSatisfactionCheck(BartenderSpec.self)
+                    // 팁 상품을 불러오고 끝나지 않은 팁을 마저 센다.
+                    .task { await BartenderSpec.tipJar.startStandalone() }
                     // 시험 칵테일 40종을 Spotlight · Siri 가 이름으로 찾게
                     .task {
                         await CocktailEntity.reindex()
