@@ -51,12 +51,12 @@ struct OnboardingView: View {
     private var tasteStep: some View {
         VStack(alignment: .leading, spacing: 20) {
             VStack(alignment: .leading, spacing: 6) {
-                Text("1/2").font(.body.weight(.semibold)).foregroundStyle(.secondary)
+                Text("1/2").font(.body.weight(.semibold)).foregroundStyle(BarPalette.sub)
                     .accessibilityLabel("2단계 중 1단계")
                 Text("주문이 들어왔어요").font(.largeTitle.bold())
                     .accessibilityAddTraits(.isHeader)
                 Text("**\(Self.sample.displayName)** 한 잔. 잔 · 조주법 · 가니쉬를 골라 보세요. 재료는 이번만 채워 뒀어요.")
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(BarPalette.sub)
             }
 
             question("잔", options: glasses, selected: attempt.glass, label: { $0.displayName },
@@ -118,7 +118,7 @@ struct OnboardingView: View {
                 .foregroundStyle(b.isPassed ? Color.green : Color.red)
             Text(b.isPassed ? "합격선(60점)을 넘었어요" : "합격선은 60점이에요. 초록 표시가 정답이에요")
                 .multilineTextAlignment(.center)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(BarPalette.sub)
         }
         .frame(maxWidth: .infinity)
         .padding()
@@ -130,12 +130,12 @@ struct OnboardingView: View {
 
     private var startStep: some View {
         VStack(alignment: .leading, spacing: 16) {
-            Text("2/2").font(.body.weight(.semibold)).foregroundStyle(.secondary)
+            Text("2/2").font(.body.weight(.semibold)).foregroundStyle(BarPalette.sub)
                 .accessibilityLabel("2단계 중 2단계")
             Text("이제 진짜 연습이에요").font(.largeTitle.bold())
                 .accessibilityAddTraits(.isHeader)
             Text("실습에서는 40종 중 한 잔을 받아 재료와 용량까지 직접 골라요. 점수는 기록에 남고, 자주 틀리는 칵테일을 홈에서 알려 드려요.")
-                .foregroundStyle(.secondary)
+                .foregroundStyle(BarPalette.sub)
             ModeRow(icon: "shuffle", color: .orange, title: "랜덤 실습", subtitle: "40종 중 한 잔을 무작위로 주문받습니다")
             ModeRow(icon: "timer", color: .red, title: "모의고사", subtitle: "실제 시험처럼 3잔 · 7분")
         }

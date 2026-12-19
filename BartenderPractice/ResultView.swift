@@ -44,6 +44,7 @@ struct ResultView: View {
             } footer: {
                 Text("재료 1개당 이름 50% + 용량 50%. 레시피에 없는 재료는 1개당 5점 감점.")
                     .font(.body)
+                    .foregroundStyle(BarPalette.sub)
             }
 
             if let tip = cocktail.localizedTip {
@@ -88,7 +89,7 @@ struct ScoreHeader: View {
                         .font(.system(size: 44, weight: .bold, design: .rounded))
                     Text("/ 100")
                         .font(.body)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(BarPalette.sub)
                 }
             }
             .frame(width: 140, height: 140)
@@ -98,7 +99,7 @@ struct ScoreHeader: View {
                 .foregroundStyle(breakdown.isPassed ? Color.green : Color.red)
             Text("합격선 \(ScoreBreakdown.passLine)점")
                 .font(.body)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(BarPalette.sub)
         }
         .frame(maxWidth: .infinity)
         .padding(.vertical, 16)
@@ -123,7 +124,7 @@ struct CompareRow: View {
                 Spacer()
                 Text("\(points) / \(max)점")
                     .font(.body.monospacedDigit())
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(BarPalette.sub)
             }
             if isCorrect {
                 Text(expected).font(.body)
@@ -174,7 +175,7 @@ struct IngredientCheckRow: View {
                 Text(check.ingredient.displayName)
                 Text(detail)
                     .font(.body)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(BarPalette.sub)
             }
             Spacer()
         }

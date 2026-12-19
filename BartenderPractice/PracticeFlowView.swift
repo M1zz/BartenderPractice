@@ -101,13 +101,13 @@ struct PracticeFlowView: View {
             HStack(alignment: .firstTextBaseline) {
                 Text("주문")
                     .font(.body.weight(.semibold))
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(BarPalette.sub)
                 Text(cocktail.displayName)
                     .font(.title2.bold())
                 if let original = cocktail.originalName {
                     Text(original)
                         .font(.body)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(BarPalette.sub)
                 }
                 Spacer()
             }
@@ -248,7 +248,7 @@ struct IngredientPickerView: View {
             Section {
                 HStack {
                     Image(systemName: "magnifyingglass")
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(BarPalette.sub)
                     TextField("재료 검색", text: $searchText)
                         .autocorrectionDisabled()
                     if !searchText.isEmpty {
@@ -256,7 +256,7 @@ struct IngredientPickerView: View {
                             searchText = ""
                         } label: {
                             Image(systemName: "xmark.circle.fill")
-                                .foregroundStyle(.secondary)
+                                .foregroundStyle(BarPalette.sub)
                         }
                         .buttonStyle(.plain)
                         .accessibilityLabel("검색어 지우기")
@@ -291,7 +291,7 @@ struct IngredientPickerView: View {
                                         if let original = ingredient.originalName {
                                             Text(original)
                                                 .font(.body)
-                                                .foregroundStyle(.secondary)
+                                                .foregroundStyle(BarPalette.sub)
                                         }
                                     }
                                     Spacer()
@@ -322,7 +322,7 @@ struct IngredientPickerView: View {
                 if let original = ingredient.originalName {
                     Text(original)
                         .font(.body)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(BarPalette.sub)
                 }
             }
             Spacer()
@@ -357,9 +357,9 @@ struct MethodPickerView: View {
                     VStack(alignment: .leading, spacing: 4) {
                         Text(method.displayName).font(.headline)
                         if let original = method.originalName {
-                            Text(original).font(.body).foregroundStyle(.secondary)
+                            Text(original).font(.body).foregroundStyle(BarPalette.sub)
                         }
-                        Text(method.localizedDetail).font(.body).foregroundStyle(.secondary)
+                        Text(method.localizedDetail).font(.body).foregroundStyle(BarPalette.sub)
                     }
                     Spacer()
                 }

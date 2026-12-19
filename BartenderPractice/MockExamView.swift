@@ -142,7 +142,7 @@ struct MockExamView: View {
                     } else {
                         Text("소요시간 \(String(format: "%d:%02d", (7 * 60 - remaining) / 60, (7 * 60 - remaining) % 60))")
                             .font(.body)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(BarPalette.sub)
                     }
                 }
                 .frame(maxWidth: .infinity)
@@ -151,6 +151,7 @@ struct MockExamView: View {
             } footer: {
                 Text("3잔 평균 점수입니다. 실제 시험은 감독위원이 위생·동작·완성도까지 함께 평가합니다.")
                     .font(.body)
+                    .foregroundStyle(BarPalette.sub)
             }
 
             ForEach(entries) { entry in

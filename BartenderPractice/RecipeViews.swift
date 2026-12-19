@@ -55,10 +55,11 @@ struct RecipeListView: View {
                 .font(.body.weight(.medium))
                 .padding(.horizontal, 12)
                 .padding(.vertical, 6)
-                .background(Capsule().fill(isSelected ? Color.accentColor : Color.secondary.opacity(0.15)))
-                .foregroundStyle(isSelected ? Color.white : Color.primary)
+                .background(Capsule().fill(isSelected ? BarPalette.ink : Color.secondary.opacity(0.15)))
+                .foregroundStyle(isSelected ? BarPalette.paper : Color.primary)
         }
         .buttonStyle(.plain)
+        .accessibilityAddTraits(isSelected ? .isSelected : [])
     }
 }
 
@@ -68,13 +69,15 @@ struct CocktailRow: View {
     var body: some View {
         HStack(spacing: 12) {
             GlassIcon(glass: cocktail.glass, size: 36, lineWidth: 1.5)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(BarPalette.sub)
+                // 장식 그림 — 잔 이름은 레시피에서 글자로 읽는다.
+                .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 2) {
                 Text(cocktail.displayName).font(.headline)
                 Text(([cocktail.originalName, cocktail.base.displayName, cocktail.method.rawValue] as [String?])
                     .compactMap { $0 }.joined(separator: " · "))
                     .font(.body)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(BarPalette.sub)
             }
         }
     }
@@ -92,7 +95,7 @@ struct RecipeDetailView: View {
                         .foregroundStyle(Color.accentColor)
                     Text(cocktail.displayName).font(.title.bold())
                     if let original = cocktail.originalName {
-                        Text(original).foregroundStyle(.secondary)
+                        Text(original).foregroundStyle(BarPalette.sub)
                     }
                     Text("\(cocktail.base.displayName) 베이스")
                         .font(.body)
@@ -114,21 +117,21 @@ struct RecipeDetailView: View {
                     HStack {
                         Text("\(index + 1)")
                             .font(.body.monospacedDigit())
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(BarPalette.sub)
                             .frame(width: 18)
                         VStack(alignment: .leading) {
                             Text(item.ingredient.displayName)
                             if let original = item.ingredient.originalName {
                                 Text(original)
                                     .font(.body)
-                                    .foregroundStyle(.secondary)
+                                    .foregroundStyle(BarPalette.sub)
                             }
                         }
                         Spacer()
                         VStack(alignment: .trailing) {
                             Text(item.amount.rawValue).fontWeight(.medium)
                             if let note = item.note {
-                                Text(note).font(.body).foregroundStyle(.secondary)
+                                Text(note).font(.body).foregroundStyle(BarPalette.sub)
                             }
                         }
                     }

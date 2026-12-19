@@ -83,6 +83,7 @@ struct HomeView: View {
             } footer: {
                 Text("잔 → 술·재료 → 조주법 → 가니쉬 순서로 고르면 채점합니다.")
                     .font(.body)
+                    .foregroundStyle(BarPalette.sub)
             }
 
             if !history.records.isEmpty {
@@ -120,7 +121,7 @@ struct HomeView: View {
                                     Text(cocktail.displayName)
                                     Text(record.date, format: .dateTime.month().day().hour().minute())
                                         .font(.body)
-                                        .foregroundStyle(.secondary)
+                                        .foregroundStyle(BarPalette.sub)
                                 }
                                 Spacer()
                                 if record.mode == .exam {
@@ -149,6 +150,7 @@ struct HomeView: View {
             } footer: {
                 Text("2025년 NCS 신기준 조주기능사 실기 표준 레시피를 기준으로 합니다. 시험 전 반드시 한국산업인력공단 공개문제의 최신 레시피를 확인하세요.")
                     .font(.body)
+                    .foregroundStyle(BarPalette.sub)
             }
         }
     }
@@ -159,19 +161,26 @@ struct ModeRow: View {
     let color: Color
     let title: LocalizedStringKey
     let subtitle: LocalizedStringKey
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
-        HStack(spacing: 14) {
+        // 큰 글씨에서는 아이콘을 위에 두고 글자가 줄 폭을 다 쓰게 한다.
+        let layout = typeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: 8))
+            : AnyLayout(HStackLayout(spacing: 14))
+        layout {
             Image(systemName: icon)
                 .font(.title3)
                 .foregroundStyle(.white)
                 .frame(width: 40, height: 40)
                 .background(RoundedRectangle(cornerRadius: 10).fill(color))
+                // 장식 아이콘 — 제목이 같은 뜻을 말한다.
+                .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 2) {
                 Text(title).font(.headline).foregroundStyle(.primary)
-                Text(subtitle).font(.body).foregroundStyle(.secondary)
+                Text(subtitle).font(.body).foregroundStyle(BarPalette.sub)
             }
-            Spacer()
+            .frame(maxWidth: .infinity, alignment: .leading)
         }
         .padding(.vertical, 4)
         .contentShape(Rectangle())
@@ -190,7 +199,7 @@ struct StatTile: View {
             // 세 칸이 한 줄에 놓여 좁다. 긴 이름은 자간을 좁혀 한 줄에 담는다.
             Text(title)
                 .font(.body)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(BarPalette.sub)
                 .lineLimit(1)
                 .allowsTightening(true)
                 .minimumScaleFactor(0.8)
