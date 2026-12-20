@@ -4,15 +4,19 @@
 
 ### 앱스토어 (한국어, ko)
 
+시험까지 남은 날을 홈 화면 위젯으로 봐요
+오늘의 칵테일 위젯이 하루 한 잔을 골라 줘요
+시험 준비 알림으로 연습을 잊지 않게 챙겨요
+모의고사가 1분 남으면 알려 줘요
 이제 영어로도 쓸 수 있어요
-영어 화면은 잔과 재료를 바 용어로 보여 줘요
-Siri와 단축어도 영어로 말할 수 있어요
 
 ### App Store (English, en)
 
+A widget counts the days to your exam
+A new widget shows a cocktail of the day
+Study reminders keep you on track
+Mock exams warn you at one minute left
 Bartender Practice is now in English
-Glasses and ingredients use standard bar terms
-Siri and Shortcuts work in English too
 
 ## 2026.50.1
 
