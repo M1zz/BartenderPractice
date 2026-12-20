@@ -55,6 +55,17 @@ struct MockExamView: View {
         .navigationTitle("모의고사")
         .navigationBarTitleDisplayMode(.inline)
         .navigationBarBackButtonHidden(!isFinished)
+        // 잘못 눌렀거나 그만두고 싶을 때 7분을 기다리지 않아도 되게. 실습 화면의 '나가기' 와 같다.
+        .toolbar {
+            if !isFinished {
+                ToolbarItem(placement: .topBarLeading) {
+                    Button { dismiss() } label: {
+                        Label("나가기", systemImage: "chevron.left")
+                            .labelStyle(.titleAndIcon)
+                    }
+                }
+            }
+        }
         .onReceive(timer) { _ in
             guard !isFinished else { return }
             if remaining > 0 {
