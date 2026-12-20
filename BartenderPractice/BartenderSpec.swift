@@ -35,6 +35,12 @@ enum BartenderSpec: LeeoAppSpec {
     static var roadmap: [LeeoRoadmapItem] {[
         // 새 짜임 "주문 전표와 채점표". 만드는 동안에는 스위치로 먼저 켜 볼 수 있다.
         .newDesign(),
+        .init(id: "exam.widget", status: .building,
+              title: NSLocalizedString("시험까지 남은 날과 오늘의 칵테일 위젯", comment: "Roadmap item"),
+              detail: NSLocalizedString("홈 화면과 잠금 화면에서 하루 한 잔씩 떠올려 봐요.", comment: "Roadmap item detail")),
+        .init(id: "exam.reminder", status: .building,
+              title: NSLocalizedString("매일 연습 알림", comment: "Roadmap item"),
+              detail: NSLocalizedString("정한 시각에 오늘의 칵테일을 물어봐요. 시험 날까지만 보내요.", comment: "Roadmap item detail")),
         .init(id: "onboarding", status: .shipped("2026.50.1"),
               title: NSLocalizedString("처음 열 때 한 잔 맛보기", comment: "Roadmap item"),
               detail: NSLocalizedString("처음 열면 드라이 마티니 한 잔을 골라 바로 채점받아 봐요.", comment: "Roadmap item detail")),

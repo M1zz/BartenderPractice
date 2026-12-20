@@ -12,6 +12,7 @@ struct SettingsView: View {
                     NavigationLink("연습 기록") { OrderHistoryView() }
                 }
             }
+            ExamPlanSection()
             Section {
                 LeeoTipJarLink<BartenderSpec>(tipJar: BartenderSpec.tipJar)
             }

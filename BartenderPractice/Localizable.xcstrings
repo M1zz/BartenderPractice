@@ -3186,6 +3186,178 @@
           }
         }
       }
+    },
+    "시험 날짜": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exam date"
+          }
+        }
+      }
+    },
+    "시험 날": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exam day"
+          }
+        }
+      }
+    },
+    "매일 연습 알림": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Daily practice reminder"
+          }
+        }
+      }
+    },
+    "알림 시각": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reminder time"
+          }
+        }
+      }
+    },
+    "시험 준비": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exam prep"
+          }
+        }
+      }
+    },
+    "알림이 꺼져 있어요. 아이폰 설정에서 켜 주세요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notifications are off. Turn them on in iPhone Settings."
+          }
+        }
+      }
+    },
+    "남은 날과 오늘의 칵테일을 위젯과 알림으로 알려 드려요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "See the days left and today’s cocktail in the widget and reminders."
+          }
+        }
+      }
+    },
+    "오늘이 시험 날이에요": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Today is exam day"
+          }
+        }
+      }
+    },
+    "시험까지 %lld일": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld day to your exam"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld days to your exam"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "오늘의 칵테일": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Today’s cocktail"
+          }
+        }
+      }
+    },
+    "%@, 잔과 재료가 떠오르나요?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@: can you name the glass and ingredients?"
+          }
+        }
+      }
+    },
+    "잔과 재료가 떠오르나요?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Can you name the glass and ingredients?"
+          }
+        }
+      }
+    },
+    "시험까지 남은 날과 오늘 외울 칵테일 한 잔을 보여 줘요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shows the days until your exam and one cocktail to learn today."
+          }
+        }
+      }
+    },
+    "시험까지 남은 날과 오늘의 칵테일 위젯": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Widget with days left and today’s cocktail"
+          }
+        }
+      }
+    },
+    "홈 화면과 잠금 화면에서 하루 한 잔씩 떠올려 봐요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recall one recipe a day from your Home and Lock Screen."
+          }
+        }
+      }
+    },
+    "정한 시각에 오늘의 칵테일을 물어봐요. 시험 날까지만 보내요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Asks you about today’s cocktail at the time you pick, until exam day."
+          }
+        }
+      }
     }
   },
   "version": "1.0"

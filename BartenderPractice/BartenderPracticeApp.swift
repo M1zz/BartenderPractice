@@ -41,6 +41,12 @@ struct BartenderPracticeApp: App {
                     .leeoSatisfactionCheck(BartenderSpec.self)
                     // 팁 상품을 불러오고 끝나지 않은 팁을 마저 센다.
                     .task { await BartenderSpec.tipJar.startStandalone() }
+                    // 위젯을 누르면 오늘의 칵테일 연습으로
+                    .onOpenURL { url in
+                        if url == ExamPlan.todayURL { ShortcutInbox.shared.pending = .practice(ExamPlan.cocktail(on: .now)) }
+                    }
+                    // 매일 연습 알림을 앞으로 30일 치로 다시 채운다
+                    .task { await StudyReminder.reschedule() }
                     // 시험 칵테일 40종을 Spotlight · Siri 가 이름으로 찾게
                     .task {
                         await CocktailEntity.reindex()
