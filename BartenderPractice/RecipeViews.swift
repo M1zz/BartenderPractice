@@ -17,6 +17,12 @@ struct RecipeListView: View {
     var body: some View {
         List {
             Section {
+                BarPhoto(name: "RecipeListBar", height: 120)
+            }
+            .listRowInsets(EdgeInsets())
+            .listRowBackground(Color.clear)
+
+            Section {
                 ScrollView(.horizontal, showsIndicators: false) {
                     HStack(spacing: 8) {
                         baseChip(nil, title: String(localized: "전체"))

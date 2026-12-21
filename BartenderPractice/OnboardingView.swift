@@ -50,6 +50,7 @@ struct OnboardingView: View {
 
     private var tasteStep: some View {
         VStack(alignment: .leading, spacing: 20) {
+            BarPhoto(name: "OnboardingShaker", height: 160)
             VStack(alignment: .leading, spacing: 6) {
                 Text("1/2").font(.body.weight(.semibold)).foregroundStyle(BarPalette.sub)
                     .accessibilityLabel("2단계 중 1단계")
@@ -130,6 +131,7 @@ struct OnboardingView: View {
 
     private var startStep: some View {
         VStack(alignment: .leading, spacing: 16) {
+            BarPhoto(name: "OnboardingLimes", height: 160)
             Text("2/2").font(.body.weight(.semibold)).foregroundStyle(BarPalette.sub)
                 .accessibilityLabel("2단계 중 2단계")
             Text("이제 진짜 연습이에요").font(.largeTitle.bold())

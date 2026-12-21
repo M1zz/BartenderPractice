@@ -53,6 +53,13 @@ struct HomeView: View {
 
     private var currentHome: some View {
         List {
+            // 바 머리 그림 — 꾸밈이다. 칵테일 사진은 시험 규격(잔 · 가니쉬)과 어긋날 수 있어 쓰지 않는다.
+            Section {
+                BarPhoto(name: "HomeSqueeze", height: 170)
+            }
+            .listRowInsets(EdgeInsets())
+            .listRowBackground(Color.clear)
+
             Section {
                 Button {
                     if let cocktail = CocktailData.all.randomElement() {
@@ -207,6 +214,20 @@ struct StatTile: View {
         .frame(maxWidth: .infinity)
         .padding(.vertical, 10)
         .background(RoundedRectangle(cornerRadius: 10).fill(Color.secondary.opacity(0.1)))
+    }
+}
+
+/// 바 분위기 사진 — 틀을 가득 채운다. 꾸밈이라 읽지 않는다. 출처는 docs/engineering/photo-credits.md.
+struct BarPhoto: View {
+    let name: String
+    let height: CGFloat
+
+    var body: some View {
+        Color.clear
+            .frame(height: height)
+            .overlay { Image(name).resizable().scaledToFill() }
+            .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+            .accessibilityHidden(true)
     }
 }
 
