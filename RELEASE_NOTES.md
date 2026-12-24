@@ -1,5 +1,17 @@
 # 릴리즈 노트
 
+## 2026.52.1
+
+### 앱스토어 (한국어, ko)
+
+실제 사진을 더해 화면이 더 생생해졌어요
+구매한 분은 설정에서 회원 카드를 볼 수 있어요
+
+### App Store (English, en)
+
+Real photos make every screen feel more alive
+Plus and Pro members get a card in Settings
+
 ## 2026.50.2
 
 ### 앱스토어 (한국어, ko)
