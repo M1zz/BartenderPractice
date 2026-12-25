@@ -49,7 +49,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ base"
+            "value": "Base: %@"
           }
         }
       }
@@ -89,7 +89,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@, %lld points, %@, pass mark %lld"
+            "value": "%@, %lld points, %@, passing score %lld"
           }
         }
       }
@@ -110,6 +110,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@: you picked %@ → answer %@"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@: %@로 골랐어요 → 정답 %@"
           }
         }
       }
@@ -222,13 +228,13 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "%lld drink needs another go"
+                  "value": "%lld drink needs another try"
                 }
               },
               "other": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "%lld drinks need another go"
+                  "value": "%lld drinks need another try"
                 }
               }
             }
@@ -371,7 +377,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Recipes follow the 2025 NCS standard for Korea's Craftsman Bartender practical exam. Before your exam, always check the latest recipes published by HRD Korea."
+            "value": "Recipes follow the 2025 National Competency Standards (NCS) for Korea's Craftsman Bartender practical exam. Before your exam, always check the latest recipes published by HRD Korea."
           }
         }
       }
@@ -423,6 +429,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Get a random order from the 40 cocktails"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "40종 중 한 잔을 무작위로 주문받아요"
           }
         }
       }
@@ -746,7 +758,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Gamhongro"
+            "value": "Gamhongro (Herbal Liquor)"
           }
         }
       }
@@ -756,7 +768,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Try this cocktail again"
+            "value": "Try This Cocktail Again"
           }
         }
       }
@@ -998,6 +1010,12 @@
             "state": "translated",
             "value": "A Negroni with bourbon in place of gin. Old Fashioned glass, stirred."
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "네그로니의 진을 버번으로 바꾼 구성. 글라스는 올드 패션드, 조주법은 스터."
+          }
         }
       }
     },
@@ -1006,7 +1024,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Needs another go"
+            "value": "Needs another try"
           }
         }
       }
@@ -1356,7 +1374,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "View as list"
+            "value": "View as List"
           }
         }
       }
@@ -1783,7 +1801,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Time taken %@"
+            "value": "Time taken: %@"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "소요 시간 %@"
           }
         }
       }
@@ -1893,6 +1917,12 @@
             "state": "translated",
             "value": "Tells you the glass, method, ingredients and garnish for an exam cocktail, without opening the app."
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "시험 칵테일의 잔 · 조주법 · 재료 · 가니쉬를 알려 줍니다. 앱을 열지 않아도 됩니다."
+          }
         }
       }
     },
@@ -1911,7 +1941,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "In practice, you get one of the 40 cocktails and pick everything yourself, down to the amounts. Your scores are saved, and the home screen shows the cocktails you miss most."
+            "value": "Each practice round gives you one of the 40 cocktails, and you pick everything yourself, down to the amounts. Your scores are saved, and the home screen shows the cocktails you miss most."
           }
         }
       }
@@ -2316,7 +2346,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Each ingredient is 50% name and 50% amount. Each ingredient not in the recipe costs 5 points."
+            "value": "Each ingredient is scored 50% for the name and 50% for the amount. Each ingredient not in the recipe costs 5 points."
           }
         }
       }
@@ -2389,6 +2419,12 @@
             "state": "translated",
             "value": "Over the 7-minute limit — unfinished drinks score 0"
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "제한 시간 7분 초과 — 미완성 칵테일은 0점 처리"
+          }
         }
       }
     },
@@ -2398,6 +2434,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Over the 7-minute limit. Unfinished drinks score 0."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "제한 시간 7분 초과. 미완성 칵테일은 0점 처리"
           }
         }
       }
@@ -2500,7 +2542,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Jindo Hongju"
+            "value": "Jindo Hongju (Gromwell Root Liquor)"
           }
         }
       }
@@ -2572,7 +2614,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "A taster drink on first launch"
+            "value": "Try a drink on first launch"
           }
         }
       }
@@ -3094,7 +3136,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pass mark %lld"
+            "value": "Passing score: %lld"
           }
         }
       }
@@ -3104,7 +3146,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "You cleared the 60-point pass mark"
+            "value": "You reached the 60-point passing score"
           }
         }
       }
@@ -3114,7 +3156,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The pass mark is 60 points. Green marks show the answers."
+            "value": "The passing score is 60 points. Green marks show the correct answers."
           }
         }
       }
@@ -3232,7 +3274,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Exam prep"
+            "value": "Exam Prep"
           }
         }
       }
@@ -3252,7 +3294,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "See the days left and today’s cocktail in the widget and reminders."
+            "value": "See the days left and today's cocktail in the widget and reminders."
           }
         }
       }
@@ -3294,7 +3336,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Today’s cocktail"
+            "value": "Today's cocktail"
           }
         }
       }
@@ -3334,7 +3376,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Widget with days left and today’s cocktail"
+            "value": "Widget with days left and today's cocktail"
           }
         }
       }
@@ -3344,7 +3386,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Recall one recipe a day from your Home and Lock Screen."
+            "value": "Recall one recipe a day from your Home Screen or Lock Screen."
           }
         }
       }
@@ -3354,7 +3396,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Asks you about today’s cocktail at the time you pick, until exam day."
+            "value": "Asks you about today's cocktail at the time you pick, until exam day."
           }
         }
       }
