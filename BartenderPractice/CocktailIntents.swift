@@ -92,7 +92,7 @@ extension Cocktail {
         lines += items.map { item in
             [item.ingredient.termName, item.amount.rawValue, item.note].compactMap { $0 }.joined(separator: " ")
         }
-        lines.append(String(localized: "가니쉬: \(garnish.displayName)"))
+        lines.append(garnish == .none ? garnish.displayName : String(localized: "가니쉬: \(garnish.displayName)"))
         if let tip = localizedTip { lines.append(String(localized: "팁: \(tip)")) }
         return lines.joined(separator: "\n")
     }
@@ -100,6 +100,9 @@ extension Cocktail {
     /// Siri 가 읽는 한 문장 — "맨해튼: Cocktail Glass · Stir. Bourbon Whiskey 1 1/2 oz, … 가니쉬 Cherry (체리)."
     var spokenRecipe: String {
         let parts = items.map { "\($0.ingredient.termName) \($0.amount.rawValue)" }.joined(separator: ", ")
+        if garnish == .none {
+            return "\(displayName): \(glass.rawValue) · \(method.rawValue). \(parts). \(garnish.displayName)."
+        }
         return String(localized: "\(displayName): \(glass.rawValue) · \(method.rawValue). \(parts). 가니쉬 \(garnish.displayName).")
     }
 }
