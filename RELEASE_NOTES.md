@@ -1,5 +1,17 @@
 # 릴리즈 노트
 
+## 2026.53.1
+
+### 앱스토어 (한국어)
+
+가니쉬 없는 칵테일을 잘못 읽던 문제를 고쳤어요
+문구를 더 자연스럽게 다듬었어요
+
+### App Store (en)
+
+Fixed readout for no-garnish cocktails
+Wording reads more naturally throughout
+
 ## 2026.52.1
 
 ### 앱스토어 (한국어, ko)
