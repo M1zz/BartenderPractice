@@ -294,7 +294,7 @@
 				};
 			};
 			buildConfigurationList = B7A1C0DE000000000000A00B /* Build configuration list for PBXProject "BartenderPractice" */;
-			developmentRegion = ko;
+			developmentRegion = en;
 			hasScannedForEncodings = 0;
 			knownRegions = (
 				ko,
