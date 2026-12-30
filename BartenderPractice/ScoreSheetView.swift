@@ -16,18 +16,24 @@ struct ScoreSheetView: View {
                 ScoreSheetHeader(caption: String(localized: "채점표 · \(cocktail.displayName)"), score: result.breakdown.total,
                                  isPassed: result.breakdown.isPassed)
                     .padding(.bottom, 12)
+                    // 컷의 호흡: 점수가 먼저, 네 줄이 차례로 뒤따른다.
+                    .leeoStagger(0)
 
                 ScoreSheetRow(title: "잔", points: result.breakdown.glass, max: ScoreBreakdown.glassMax,
                               lines: compare(chosen: attempt.glass?.displayName, expected: cocktail.glass.displayName,
                                              isCorrect: result.breakdown.glass == ScoreBreakdown.glassMax))
+                    .leeoStagger(1)
                 ScoreSheetRow(title: "조주법", points: result.breakdown.method, max: ScoreBreakdown.methodMax,
                               lines: compare(chosen: attempt.method?.displayName, expected: cocktail.method.displayName,
                                              isCorrect: result.breakdown.method == ScoreBreakdown.methodMax))
+                    .leeoStagger(2)
                 ScoreSheetRow(title: "재료", points: result.breakdown.ingredients, max: ScoreBreakdown.ingredientsMax,
                               lines: ingredientLines)
+                    .leeoStagger(3)
                 ScoreSheetRow(title: "가니쉬", points: result.breakdown.garnish, max: ScoreBreakdown.garnishMax,
                               lines: compare(chosen: attempt.garnish?.displayName, expected: cocktail.garnish.displayName,
                                              isCorrect: result.breakdown.garnish == ScoreBreakdown.garnishMax))
+                    .leeoStagger(4)
                 Rectangle().fill(BarPalette.line).frame(height: 1)
 
                 if result.breakdown.ingredients < ScoreBreakdown.ingredientsMax {

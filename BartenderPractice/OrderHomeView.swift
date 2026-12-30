@@ -24,6 +24,8 @@ struct OrderHomeView: View {
             .barColumn()
         }
         .safeAreaInset(edge: .bottom) { actions(board) }
+        // 피사계 심도: 레시피 시트가 뜬 동안 40칸이 뒤로 물러난다.
+        .leeoDepth(opened != nil)
         .background(BarPalette.paper.ignoresSafeArea())
         .foregroundStyle(BarPalette.ink)
         .sheet(item: $opened) { cocktail in
