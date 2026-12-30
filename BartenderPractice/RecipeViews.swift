@@ -1,4 +1,5 @@
 import SwiftUI
+import LeeoKit
 
 struct RecipeListView: View {
     @State private var searchText = ""
@@ -35,12 +36,14 @@ struct RecipeListView: View {
                 .listRowInsets(EdgeInsets(top: 4, leading: 16, bottom: 4, trailing: 16))
             }
 
-            Section("\(filtered.count)종") {
+            Section {
                 ForEach(filtered) { cocktail in
                     NavigationLink(value: Route.recipe(cocktail)) {
                         CocktailRow(cocktail: cocktail)
                     }
                 }
+            } header: {
+                Text("\(filtered.count)종").leeoRolling(filtered.count)
             }
         }
         .searchable(text: $searchText, prompt: "칵테일 또는 재료 검색")

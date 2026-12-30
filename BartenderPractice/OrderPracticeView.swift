@@ -407,6 +407,7 @@ private struct OrderIngredientPicker: View {
             if !attempt.items.isEmpty {
                 VStack(alignment: .leading, spacing: 0) {
                     Text("선택한 재료 (\(attempt.items.count))").font(.barMono).foregroundStyle(BarPalette.sub)
+                        .leeoRolling(attempt.items.count)
                         .padding(.bottom, 4)
                     ForEach(attempt.items, id: \.ingredient) { item in
                         selectedRow(item.ingredient)

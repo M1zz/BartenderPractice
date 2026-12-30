@@ -1,4 +1,5 @@
 import SwiftUI
+import LeeoKit
 
 /// 새 홈: 큰 글자 한 줄이 답이고, 그 아래 40칸이 한 잔씩이다. 단추는 "주문 받기" 하나.
 /// 지금 홈의 실습 방식 셋 · 기록 숫자 셋 · 보강 목록은 40칸과 주문 받기가 대신한다.
@@ -66,6 +67,7 @@ struct OrderHomeView: View {
         return VStack(alignment: .leading, spacing: 4) {
             Text(ready == total ? "\(total)잔 모두 합격선" : "\(ready)잔은 합격선")
                 .font(.largeTitle.weight(.heavy))
+                .leeoRolling(ready)
             Text(detail)
                 .font(.body)
                 .foregroundStyle(BarPalette.sub)
