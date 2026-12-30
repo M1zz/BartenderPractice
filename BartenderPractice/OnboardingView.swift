@@ -101,6 +101,8 @@ struct OnboardingView: View {
                     .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
+                // 채점했을 때 틀리게 고른 칸만 살짝 흔든다.
+                .leeoShake(trigger: result, when: isWrong)
                 .accessibilityAddTraits(isSelected ? .isSelected : [])
             }
         }

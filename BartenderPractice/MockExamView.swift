@@ -1,4 +1,5 @@
 import SwiftUI
+import LeeoKit
 
 /// Simulates the real practical exam: 3 cocktails, 7 minutes total.
 struct MockExamView: View {
@@ -86,6 +87,7 @@ struct MockExamView: View {
             HStack {
                 Text("\(currentIndex + 1) / \(entries.count)잔")
                     .font(.body.weight(.semibold))
+                    .leeoRolling(currentIndex)
                 Spacer()
                 Label(timeString, systemImage: "timer")
                     .font(.body.monospacedDigit().weight(.semibold))

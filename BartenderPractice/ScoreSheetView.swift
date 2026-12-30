@@ -1,4 +1,5 @@
 import SwiftUI
+import LeeoKit
 
 /// 새 채점 화면: 채점표 한 장. 큰 점수와 합격 여부, 네 줄의 점수, 틀린 줄에만 내가 고른 것과 정답.
 struct ScoreSheetView: View {
@@ -203,6 +204,7 @@ struct OrderExamBar: View {
         VStack(alignment: .leading, spacing: 8) {
             HStack {
                 Text("\(currentIndex + 1) / \(entries.count)잔").font(.barMono.weight(.semibold))
+                    .leeoRolling(currentIndex)
                 Spacer()
                 Label(String(format: "%d:%02d", remaining / 60, remaining % 60), systemImage: "timer")
                     .font(.barMono.weight(.bold))

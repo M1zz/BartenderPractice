@@ -120,6 +120,7 @@ struct PracticeFlowView: View {
             }
             Text("\(step.rawValue + 1)/\(Step.allCases.count)  \(step.title)")
                 .font(.body.weight(.medium))
+                .leeoRolling(step)
         }
         .padding(.horizontal)
         .padding(.vertical, 12)
@@ -265,13 +266,15 @@ struct IngredientPickerView: View {
             }
 
             if !attempt.items.isEmpty {
-                Section("선택한 재료 (\(attempt.items.count))") {
+                Section {
                     ForEach(attempt.items, id: \.ingredient) { item in
                         selectedRow(item.ingredient)
                     }
                     .onDelete { offsets in
                         attempt.items.remove(atOffsets: offsets)
                     }
+                } header: {
+                    Text("선택한 재료 (\(attempt.items.count))").leeoRolling(attempt.items.count)
                 }
             }
 
