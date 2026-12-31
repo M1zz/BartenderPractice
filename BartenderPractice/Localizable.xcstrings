@@ -239,6 +239,12 @@
               }
             }
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld잔은 다시 봐야 해요"
+          }
         }
       }
     },
@@ -260,6 +266,12 @@
                 }
               }
             }
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld잔은 아직 안 만들어 봤어요"
           }
         }
       }
@@ -302,6 +314,12 @@
                 }
               }
             }
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld종"
           }
         }
       }
@@ -3327,6 +3345,12 @@
                 }
               }
             }
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "시험까지 %lld일"
           }
         }
       }
