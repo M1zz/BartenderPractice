@@ -1,5 +1,17 @@
 # 릴리즈 노트
 
+## 2026.53.2
+
+### 앱스토어 (한국어)
+
+영어로 나오던 화면 글을 한국어로 고쳤어요
+틀린 답을 더 쉽게 알아볼 수 있어요
+
+### App Store (en)
+
+Screen text fixes in Korean
+Wrong answers are easier to notice
+
 ## 2026.53.1
 
 ### 앱스토어 (한국어)
