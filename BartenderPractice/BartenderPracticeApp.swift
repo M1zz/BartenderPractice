@@ -37,6 +37,8 @@ struct BartenderPracticeApp: App {
                     .headerProminence(.increased)
                     // 축하 · 업데이트 카드 · 추천은 온보딩이 끝난 뒤에만 붙는다.
                     .leeoCelebrations(appName: BartenderSpec.displayName)
+                    // 보낸 의견에 답장이 오면 앱을 열 때 알려 준다
+                    .leeoFeedbackReplyNotice(BartenderSpec.self)
                     // 연습을 마친 뒤 즐겁게 쓰는지 한 번 묻는다 (만족 → 리뷰, 아쉬움 → 의견)
                     .leeoSatisfactionCheck(BartenderSpec.self)
                     // 팁 상품을 불러오고 끝나지 않은 팁을 마저 센다.
